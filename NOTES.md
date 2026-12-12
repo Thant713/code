@@ -1,5 +1,11 @@
 # Session notes
 
+## 2026-12-12 — Windows Zed and teaching workspace
+
+- Zed's sanitized Ubuntu snapshot and Windows setup guide live in `Zconfigs/zedJson/`. Open this repository in Zed on Windows and give its AI the prompt in `Zconfigs/zedJson/README.md`. Merge existing Windows settings instead of overwriting them. Credentials stay on the local machine.
+- `DownloadsWorkspace/` contains a portable copy of the relevant Linux Downloads teaching workspace: lessons, styles/assets, course notes, formula references, and agent instructions. Books, installers, and unrelated personal downloads were excluded. This copy does not sync automatically with Linux Downloads.
+- Root `AGENTS.md` routes agents by folder. `DownloadsWorkspace/AGENTS.md` defines the teaching workflow. The `/teach` skill itself was not present in Downloads; Windows agents without it should follow the documented three-pass workflow directly.
+
 ## 2026-12-06 — CSC 211 recursion assignment
 
 - Follow the student's exam1 C++ style and file layout. User explicitly requested finished code.

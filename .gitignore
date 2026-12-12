@@ -51,6 +51,10 @@ docs/agents/
 .delta
 .ruff_cache
 
+# Share repository-level agent instructions and notes across machines.
+!/AGENTS.md
+!/NOTES.md
+
 # Track the portable teaching workspace, including globally ignored lesson files.
 !/DownloadsWorkspace/
 !/DownloadsWorkspace/**/
