@@ -1,0 +1,8 @@
+Project Recursion
+Student: Tommy Thant Naing Aung Shein
+Class: CSC 211
+Results
+Fibonacci (8 numbers): 0, 1, 1, 2, 3, 5, 8, 13
+29 is prime.
+GCD of 48 and 18 is 6.
+Factorial of 5 is 120.

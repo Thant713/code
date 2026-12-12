@@ -1,0 +1,13 @@
+Project Recursion
+
+Write a C++ menu driven program to do the following:
+
+1. Calculate Fiboncci numbers (place them in an array)
+2. Check input if it's a Prime number
+3. Find GCD of two numbers
+4. Calculate Factorial of a given input
+5. Output your Student info to a text file with all of your output
+6. Exit
+
+You must submit all working code, files and screen shot.  Must use the following Advance Files IO, Recursion, STL, and C++ Libraries. Your name must be on all programs and output.
+Your work must be original.

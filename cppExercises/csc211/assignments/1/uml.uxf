@@ -1,0 +1,25 @@
+<<Module>>
+main.cpp
+--
++studentName: String
++classID: String
++outputFile: String
++MAX_FIBONACCI: int
++MAX_NUMBER: int
+--
++showMenu(): void
++readNumber(prompt: String, number: int&): bool
++showFibonacci(results: vector<String>&): void
++showPrime(results: vector<String>&): void
++showGCD(results: vector<String>&): void
++showFactorial(results: vector<String>&): void
++saveResults(results: vector<String>&): bool
++main(): int
+
+<<Module>>
+Recursion.cpp / Recursion.h
+--
++fillFibonacci(numbers: unsigned long long[], count: int, index: int): void
++isPrime(number: int, divisor: int): bool
++findGCD(first: int, second: int): int
++factorial(number: int): unsigned long long

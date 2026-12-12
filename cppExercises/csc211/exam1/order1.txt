@@ -1,0 +1,6 @@
+ItemID Name Quantity
+1011 Avocado 15
+1012 Tomato 5
+1013 Orange 25
+1014 Mango 35
+1015 Grape 25

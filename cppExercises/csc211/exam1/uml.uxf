@@ -1,0 +1,34 @@
+<<Class>>
+Groceryinv
+--
+-inventory: vector<GroceryItem>
+-order: vector<OrderItem>
+-orderPrinted: bool
+--
++Groceryinv()
++readInventory(filename: String): bool
++readOrder(filename: String): bool
++addOrderItem(itemID: int, quantity: int): bool
++clearOrder(): void
++hasOrder(): bool
++calculateOrder(subtotal: double&, tax: double&, grandTotal: double&): void
++printReceipt(filename: String, studentName: String, classID: String): bool
++viewInventory(filename: String, studentName: String, classID: String): bool
+-findItem(itemID: int): GroceryItem*
+-writeReceipt(output: ostream&, studentName: String, classID: String): void
+-writeInventory(output: ostream&, studentName: String, classID: String): void
+
+<<Class>>
+GroceryItem
+--
++itemID: int
++name: String
++qtyOnHand: int
++priceEach: double
+
+<<Class>>
+OrderItem
+--
++item: GroceryItem*
++quantity: int
++total: double

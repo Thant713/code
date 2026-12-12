@@ -1,0 +1,35 @@
+
+Green Basket Grocery
+Student: Thant Naing Aung
+Class: CSC 211
+Receipt
+ItemID   Name             Qty      Price       Total
+1011     Avocado           15  $    1.22  $   18.30
+1012     Tomato             5  $    0.62  $    3.10
+1013     Orange            25  $    1.82  $   45.50
+1014     Mango             35  $    3.62  $  126.70
+1015     Grape             25  $    3.22  $   80.50
+Subtotal:                 $    274.10
+NYC Tax (8.875%):          $     24.33
+Grand Total:               $    298.43
+
+Green Basket Grocery
+Student: Thant Naing Aung
+Class: CSC 211
+Receipt
+ItemID   Name             Qty      Price       Total
+1011     Avocado            1  $    1.22  $    1.22
+Subtotal:                 $      1.22
+NYC Tax (8.875%):          $      0.11
+Grand Total:               $      1.33
+
+Green Basket Grocery
+Student: Thant Naing Aung
+Class: CSC 211
+Current Inventory
+ItemID   Name            QtyOnHand   PriceEach
+1011     Avocado                84  $    1.22
+1012     Tomato                145  $    0.62
+1013     Orange                175  $    1.82
+1014     Mango                  45  $    3.62
+1015     Grape                 130  $    3.22

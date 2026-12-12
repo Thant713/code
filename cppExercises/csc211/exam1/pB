@@ -1,6 +1,5 @@
-CSC 211 Mid-Term Exam Part B - Written
 Write a C++ program using C++ Classes, Structure, Arrays, Vectors, Functions, Pointers and Advance File IO to do the following:
-Display a Main Menu below with Menu options and your company heading. Also you name must be in each program files and output. You mush use header file.
+Display a Main Menu below with Menu options and your company heading. Also your name must be in each program files and output. You must use header file.
 A. Read from a file the Grocery Items ID, Name, Quantity and Price- Initial Inventory
 B. Calculate order the total for each item, Add them up for a grand total and calculate the tax (NYC is 8.875%)
 C. Write to an out file and Screen with the sorted output of 5 items, quantity, price and total for each item, sub-total, tax and grand total. (Just like a receipt you get from the store)
@@ -23,4 +22,18 @@ ItemID      QtyOnHand   PriceEach
 1015          155                  3.22
 You must upload the UML, .h, .cpp files, outdata file, picture of working program - jpg, png, bmp (upload all individual files same time, no zip)
 All coding must have your Name and class id in the coding and output of your program. Also remember to write your comments. You must use header file(s).
-Plan your program before you begin coding UML. Your coding must be original. DO NOT COPY CODE or USE AI.
+Plan your program before you begin coding UML.
+Use
+Hint
+Start with inventory
+Default constructor carries current inventory
+Have file to read in one of constructor that have starting inventory
+Read in file
+Read out file
+Current order -
+Menu
+Reads from inventory file
+
+Carry beginning inventory
+Order
+Make it flow easier how

@@ -48,3 +48,5 @@ CLAUDE.md
 AGENTS.md
 docs/agents/
 .scratch/
+.delta
+.ruff_cache

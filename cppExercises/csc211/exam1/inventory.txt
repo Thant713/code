@@ -1,0 +1,6 @@
+ItemID Name QtyOnHand PriceEach
+1011 Avocado 100 1.22
+1012 Tomato 150 0.62
+1013 Orange 200 1.82
+1014 Mango 80 3.62
+1015 Grape 155 3.22

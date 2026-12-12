@@ -1,5 +1,10 @@
 # Session notes
 
+## 2026-12-06 — CSC 211 recursion assignment
+
+- Follow the student's exam1 C++ style and file layout. User explicitly requested finished code.
+- Fibonacci is a count of values starting at 0, all four calculations use recursion. Option 5 saves student info and current session results to a fresh `outdata.txt`. Screenshot deferred until code is settled.
+
 ## 2026-08-30 — Resume work (Zconfigs/docsPDFs/resume.tex)
 
 Resume is just short of complete. Target visual: `handshake.pdf` (Times-family look on 10pt body, name 16pt bold, section headings `\large\scshape`).
