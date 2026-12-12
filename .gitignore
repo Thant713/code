@@ -50,3 +50,12 @@ docs/agents/
 .scratch/
 .delta
 .ruff_cache
+
+# Track the portable teaching workspace, including globally ignored lesson files.
+!/DownloadsWorkspace/
+!/DownloadsWorkspace/**/
+!/DownloadsWorkspace/**
+
+# Keep credentials out of the portable workspace.
+/DownloadsWorkspace/**/.env
+/DownloadsWorkspace/**/.env.*
