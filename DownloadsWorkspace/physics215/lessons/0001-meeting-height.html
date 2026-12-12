@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Same Height, Same Time</title>
+  <link rel="stylesheet" href="../assets/physics-lesson.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main>
+  <h1>Same Height, Same Time</h1>
+  <section class="card">
+    <h2>Problem</h2>
+    <p>A ball is thrown upward from the ground with an initial speed of 25 m/s; at the same instant, another ball is dropped from a building 15 m high. After how long will the balls be at the same height above the ground? (0.6 s)</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>Given variables</h2>
+      <p>\(x_{i,thrown} = 0\text{ m}\)</p>
+      <p>\(v_{i,thrown} = 25\text{ m/s}\)</p>
+      <p>\(x_{i,dropped} = h = 15\text{ m}\)</p>
+      <p>\(v_{i,dropped} = 0\text{ m/s}\)</p>
+      <p>\(a_x = -g = -9.8\text{ m/s}^2\)</p>
+      <h2>FORMULAS USED</h2>
+      <p>\(x_f = x_i + v_i t + \frac{1}{2}a_x t^2\)</p>
+      <p>\(a_x = -g\)</p>
+      <h2>Steps</h2>
+      <p>\(x_{f,thrown} = x_{i,thrown} + v_{i,thrown}t + \frac{1}{2}a_xt^2\)</p>
+      <p>\(x_{f,dropped} = x_{i,dropped} + v_{i,dropped}t + \frac{1}{2}a_xt^2\)</p>
+      <p>\(x_{f,thrown} = x_{f,dropped}\)</p>
+      <p>\(x_{i,thrown} + v_{i,thrown}t + \frac{1}{2}a_xt^2 = x_{i,dropped} + v_{i,dropped}t + \frac{1}{2}a_xt^2\)</p>
+      <p>\(0 + (25)t + \frac{1}{2}(-9.8)t^2 = 15 + (0)t + \frac{1}{2}(-9.8)t^2\)</p>
+      <p>\(25t - 4.9t^2 = 15 - 4.9t^2\)</p>
+      <p>\(25t = 15\)</p>
+      <p>\(t = \frac{15}{25}\)</p>
+      <p>\(t = 0.6\text{ s}\)</p>
+      <h2>Ans</h2>
+      <p>\(0.6\text{ s}\)</p>
+    </div>
+    <div class="card">
+      <h2>Visual check</h2>
+      <svg viewBox="0 0 520 320" role="img" aria-label="Height versus time graph">
+        <line x1="50" y1="270" x2="490" y2="270" stroke="#333"/>
+        <line x1="50" y1="270" x2="50" y2="35" stroke="#333"/>
+        <text x="450" y="300">time</text><text x="8" y="45">height</text>
+        <path d="M50 270 Q160 120 270 50" fill="none" stroke="#2563eb" stroke-width="4"/>
+        <path d="M50 120 Q160 135 270 190" fill="none" stroke="#dc2626" stroke-width="4"/>
+        <circle cx="138" cy="159" r="7" fill="#111"/>
+        <text x="150" y="155">same height at 0.6 s</text>
+        <text x="300" y="58" fill="#2563eb">thrown upward</text>
+        <text x="300" y="198" fill="#dc2626">dropped</text>
+      </svg>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Slider check</h2>
+    <input id="t" type="range" min="0" max="1.2" value="0.6" step="0.01">
+    <p class="eq" id="readout"></p>
+  </section>
+</main>
+<script>
+const t = document.getElementById('t');
+const readout = document.getElementById('readout');
+function update() {
+  const time = Number(t.value);
+  const yThrown = 25 * time - 4.9 * time * time;
+  const yDropped = 15 - 4.9 * time * time;
+  readout.textContent = `t = ${time.toFixed(2)} s\ny_thrown = ${yThrown.toFixed(2)} m\ny_dropped = ${yDropped.toFixed(2)} m\ndifference = ${(yThrown - yDropped).toFixed(2)} m`;
+}
+t.addEventListener('input', update);
+update();
+</script>
+</body>
+</html>

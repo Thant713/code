@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometric scalar product · PHYS 215 exam 2</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    figure { margin: 1.2rem 0; }
+    svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; border-radius: 5px; }
+    svg text { font: 15px system-ui, sans-serif; fill: var(--ink); }
+    figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+    input[type=range] { width: 100%; accent-color: var(--accent); }
+    .readout { margin: .4rem 0 1.2rem; }
+    .mathstep { margin: .45rem 0; }
+    @media (max-width: 390px) { body { padding-left: 1rem; padding-right: 1rem; } }
+  </style>
+</head>
+<body>
+  <main class="wrap wide">
+    <h1>Geometric scalar product</h1>
+    <p class="sub">PHYS 215 · exam 2 · concept check, chapter 7</p>
+
+    <h2>Problem</h2>
+    <p>1. Define the geometric definition as a scalar product of two vectors.</p>
+
+    <h2>Given variables</h2>
+    <p>Two vectors \(A_{vec}\) and \(B_{vec}\), their magnitudes \(A = |A_{vec}|\) and \(B = |B_{vec}|\), and the angle \(\theta\) between them. No numerical values are given.</p>
+
+    <h2>FORMULAS USED</h2>
+    <p>Scalar/Dot Product: \(A_{vec} \cdot B_{vec} = AB\cos\theta\)</p>
+
+    <h2>See the geometry</h2>
+    <figure>
+      <svg viewBox="0 0 560 270" role="img" aria-label="Two vectors sharing a tail. Rotate B to see its signed projection onto A and the sign of their dot product.">
+        <defs>
+          <marker id="tip-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#1f5fa8"/></marker>
+          <marker id="tip-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#c0392b"/></marker>
+        </defs>
+        <line x1="85" y1="171" x2="482" y2="171" stroke="#ddd8d0" stroke-width="1"/>
+        <line x1="280" y1="171" x2="460" y2="171" stroke="#1f5fa8" stroke-width="3" marker-end="url(#tip-a)"/>
+        <line id="projection" x1="280" y1="171" x2="340" y2="171" stroke="#b8860b" stroke-width="5"/>
+        <line id="drop" x1="340" y1="67" x2="340" y2="171" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <line id="b" x1="280" y1="171" x2="340" y2="67" stroke="#c0392b" stroke-width="3" marker-end="url(#tip-b)"/>
+        <circle cx="280" cy="171" r="3" fill="#1a1a1a"/>
+        <text x="467" y="160">A</text>
+        <text id="b-label" x="349" y="61">B</text>
+        <text id="angle-label" x="309" y="148">θ</text>
+        <text id="projection-label" x="297" y="200">B cos θ</text>
+      </svg>
+      <figcaption>The gold segment is B’s signed length along A. The dashed line drops B’s tip onto A’s line.</figcaption>
+    </figure>
+    <label for="angle">Rotate B. Angle between the vectors: <output id="angle-value" for="angle">60°</output></label>
+    <input id="angle" type="range" min="0" max="180" step="1" value="60">
+    <p class="readout" aria-live="polite">At this angle, \(A_{vec}\cdot B_{vec}\) is <strong id="sign">positive</strong>. <span id="reason">B points partly along A.</span></p>
+
+    <h2>Steps</h2>
+    <p class="mathstep">Place both vectors tail to tail. Let \(\theta\) be the angle between them.</p>
+    <p class="mathstep">B’s signed length along A is \(B\cos\theta\).</p>
+    <p class="mathstep">\(A_{vec}\cdot B_{vec} = A(B\cos\theta)\)</p>
+    <p class="mathstep">\(= AB\cos\theta\)</p>
+    <p class="mathstep">The result is one number, a scalar. It is positive for angles below \(90^\circ\), zero at \(90^\circ\), and negative above \(90^\circ\).</p>
+
+    <h2>Ans</h2>
+    <p>The scalar product of two vectors is the product of their magnitudes and the cosine of the angle between them.</p>
+
+    <p class="foot">Read: <a href="https://openstax.org/books/university-physics-volume-1/pages/2-4-products-of-vectors">OpenStax University Physics 1, §2.4, Scalar Product</a>. Ask me if the gold projection or the negative sign is unclear.</p>
+  </main>
+  <script>
+    const slider = document.getElementById('angle');
+    const b = document.getElementById('b');
+    const drop = document.getElementById('drop');
+    const projection = document.getElementById('projection');
+    function update() {
+      const deg = Number(slider.value);
+      const rad = deg * Math.PI / 180;
+      const x = 280 + 120 * Math.cos(rad);
+      const y = 171 - 120 * Math.sin(rad);
+      b.setAttribute('x2', x);
+      b.setAttribute('y2', y);
+      projection.setAttribute('x2', x);
+      drop.setAttribute('x1', x);
+      drop.setAttribute('x2', x);
+      drop.setAttribute('y1', y);
+      document.getElementById('b-label').setAttribute('x', x + (x < 150 ? -18 : 10));
+      document.getElementById('b-label').setAttribute('y', y - 9);
+      document.getElementById('angle-label').textContent = deg + '°';
+      document.getElementById('projection-label').setAttribute('x', Math.max(105, Math.min(405, (280 + x) / 2 - 30)));
+      document.getElementById('angle-value').textContent = deg + '°';
+      const sign = deg < 90 ? 'positive' : deg === 90 ? 'zero' : 'negative';
+      document.getElementById('sign').textContent = sign;
+      document.getElementById('reason').textContent = deg < 90 ? 'B points partly along A.' : deg === 90 ? 'B has no length along A.' : 'B points partly against A.';
+    }
+    slider.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>

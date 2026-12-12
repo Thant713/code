@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>U-Sub Problem 9</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script>
+      window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+      .math-steps { background: #fff; border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 1rem 0; }
+      .math-steps p { margin: 1rem 0; }
+      .comment { color: var(--muted); font-size: .92rem; border-left: 3px solid var(--faint); padding-left: .8rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap wide">
+      <h1>U-Sub Problem 9</h1>
+      <p class="sub">MAT 302 &middot; indefinite integral &middot; substitution</p>
+
+      <h2>Problem</h2>
+      <p>\[9.\ \int (1 + 6x)^4(6)\,dx\]</p>
+
+      <h2>Given</h2>
+      <div class="math-steps">
+        <p>\[\text{inside} = 1 + 6x\]</p>
+        <p>\[\text{outside factor} = 6\,dx\]</p>
+      </div>
+
+      <h2>FORMULAS USED</h2>
+      <div class="math-steps">
+        <p>\[u = \text{inside expression}\]</p>
+        <p>\[du = u'(x)\,dx\]</p>
+        <p>\[\int u^n\,du = \frac{u^{n+1}}{n+1} + C\]</p>
+      </div>
+
+      <h2>Steps</h2>
+      <div class="math-steps">
+        <p class="comment">Choose u as the inside expression.</p>
+        <p>\[u = 1 + 6x\]</p>
+
+        <p class="comment">Differentiate u.</p>
+        <p>\[du = 6\,dx\]</p>
+
+        <p class="comment">Replace the inside with u and replace 6 dx with du.</p>
+        <p>\[\int (1 + 6x)^4(6)\,dx\]</p>
+        <p>\[\int u^4\,du\]</p>
+
+        <p class="comment">Use the power rule.</p>
+        <p>\[u^4 \to \frac{u^{4+1}}{4+1}\]</p>
+        <p>\[\frac{u^5}{5}\]</p>
+
+        <p class="comment">Replace u with 1 + 6x.</p>
+        <p>\[\frac{u^5}{5} + C\]</p>
+        <p>\[\frac{(1 + 6x)^5}{5} + C\]</p>
+      </div>
+
+      <h2>Ans</h2>
+      <p>\[\frac{(1 + 6x)^5}{5} + C\]</p>
+
+      <p class="foot">Ask followups if choosing u or replacing du is the unclear part.</p>
+    </div>
+  </body>
+</html>

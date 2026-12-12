@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>19: your washer setup, side by side</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <style>
+    .math-steps { background: #21252b; border: 1px solid var(--rule); padding: .7rem 1rem; overflow-x: auto; }
+    .math-steps p { margin: .7rem 0; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+    .compare > div { background: #21252b; padding: .65rem .8rem; min-width: 0; overflow-x: auto; }
+    .compare h3 { margin: 0 0 .3rem; font-size: 1rem; }
+    .compare p { margin: .3rem 0; }
+    .compare .your h3 { color: #e06c75; }
+    .compare .correct h3 { color: #98c379; }
+    .substitution { border: 2px solid #98c379; background: #21252b; padding: .7rem 1rem; }
+    .substitution h3 { color: #98c379; margin: 0 0 .4rem; font-size: 1rem; }
+    .substitution p { margin: .6rem 0; }
+    @media (max-width: 580px) {
+      .compare { grid-template-columns: 1fr 1fr; }
+      .compare > div { padding: .5rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/one-dark-pro.css" />
+  <script>
+    window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="theme-dark">
+<main class="wrap wide">
+  <h1>19: your washer setup, side by side</h1>
+  <p>Region: \(y=2/(1+x)\), \(y=0\), \(0\leq x\leq4\). Rotation axis: \(y=4\).</p>
+  <h2>FORMULAS USED</h2>
+  <div class="math-steps">
+    <p>\[V=\pi\int_a^b\left[R(x)^2-r(x)^2\right]dx\]</p>
+    <p>\[\int\frac1u\,du=\ln|u|+C\]</p>
+    <p>\[\int u^n\,du=\frac{u^{n+1}}{n+1}+C\quad(n\ne-1)\]</p>
+  </div>
+  <h2>Your latest line beside the correction</h2>
+  <div class="compare">
+    <div class="your"><h3>Your latest line</h3><p>\(\displaystyle\pi\int_1^5\left(12+\frac4{u^2}\right)du\)</p></div>
+    <div class="correct"><h3>Correct line</h3><p>\(\displaystyle\pi\int_1^5\left(\frac{16}{u}-\frac4{u^2}\right)du\)</p></div>
+    <div class="your"><h3>You got right</h3><p>\(\pi\), \(du\), and bounds \(1,5\).</p></div>
+    <div class="correct"><h3>Keep these</h3><p>\(u=1+x\), so \(x=0\to u=1\), \(x=4\to u=5\).</p></div>
+    <div class="your"><h3>Where 12 came from</h3><p>\(\displaystyle 16-\left(4-\frac2u\right)^2\ne12+\frac4{u^2}\)</p></div>
+    <div class="correct"><h3>Square first</h3><p>\(\displaystyle\left(4-\frac2u\right)^2=16-\frac{16}{u}+\frac4{u^2}\)</p></div>
+    <div class="your"><h3>Minus outside brackets</h3><p>\(\displaystyle 16-(\cdots)\)</p></div>
+    <div class="correct"><h3>Subtract every term</h3><p>\(\displaystyle 16-16+\frac{16}{u}-\frac4{u^2}=\frac{16}{u}-\frac4{u^2}\)</p></div>
+  </div>
+  <h2>Best route: substitute before squaring</h2>
+  <div class="math-steps">
+    <p>\[r(x)=4-\frac{2}{1+x}\]</p>
+    <p>\[V=\pi\int_0^4\left[16-\left(4-\frac{2}{1+x}\right)^2\right]dx\]</p>
+    <p>\[u=1+x\qquad\Longrightarrow\qquad V=\pi\int_1^5\left[16-\left(4-\frac2u\right)^2\right]du\]</p>
+  </div>
+  <h2>Steps</h2>
+  <div class="math-steps">
+    <p>\[a=0,\qquad b=4\]</p>
+    <p>\[R(x)=4-0=4\]</p>
+    <p>\[r(x)=4-\frac2{1+x}\]</p>
+    <p>\[V=\pi\int_0^4[R(x)^2-r(x)^2]dx\]</p>
+    <p>\[=\pi\int_0^4\left[16-\left(4-\frac2{1+x}\right)^2\right]dx\]</p>
+  </div>
+  <div class="substitution">
+    <h3>U-SUBSTITUTION STARTS HERE, BEFORE SQUARING</h3>
+    <p>\[V=\pi\int_0^4\left[16-\left(4-\frac2{1+x}\right)^2\right]dx\]</p>
+    <p>\[u=1+x,\qquad du=dx\]</p>
+    <p>\[x=0\Rightarrow u=1,\qquad x=4\Rightarrow u=5\]</p>
+    <p>\[V=\pi\int_1^5\left[16-\left(4-\frac2u\right)^2\right]du\]</p>
+  </div>
+  <div class="math-steps">
+    <p>\[=\pi\int_1^5\left[16-\left(16-\frac{16}{u}+\frac4{u^2}\right)\right]du\]</p>
+    <p>\[=\pi\int_1^5\left(\frac{16}{u}-4u^{-2}\right)du\]</p>
+    <p>\[=\pi\left[16\ln u-\frac{4u^{-1}}{-1}\right]_1^5\]</p>
+    <p>\[=\pi\left[16\ln u+\frac4u\right]_1^5\]</p>
+    <p>\[F(u)=16\ln u+\frac4u\]</p>
+    <p>\[F(5)=16\ln5+\frac45\]</p>
+    <p>\[F(1)=16\ln1+4=4\]</p>
+    <p>\[V=\pi[F(5)-F(1)]\]</p>
+    <p>\[=\pi\left[16\ln5+\frac45-4\right]\]</p>
+    <p>\[=\pi\left(16\ln5-\frac{16}{5}\right)\]</p>
+  </div>
+  <h2>Ans</h2>
+  <p>\[\pi\left(16\ln5-\frac{16}{5}\right)\]</p>
+  <p><a href="0022-revolving-rational-region-around-y-four.html">Full problem 19 lesson</a></p>
+</main>
+</body>
+</html>

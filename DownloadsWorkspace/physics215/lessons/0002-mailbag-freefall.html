@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mailbag Freefall</title>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  <link rel="stylesheet" href="../assets/physics-lesson.css">
+  <style>.marker{fill:#d24b2a}.path{fill:none;stroke:#2f6f9f;stroke-width:4}.ground{stroke:#4c3b2a;stroke-width:5}.note{font-size:14px;fill:#1d1b16}</style>
+</head>
+<body>
+<main>
+  <h1>Mailbag Freefall After Release</h1>
+  <section class="card">
+    <h2>Problem</h2>
+    <p>The height of a helicopter above the ground is given by h = 3.00t^3, where h is in meters and t is in seconds. At t = 2.00 s, the helicopter releases a small mailbag. How long after its release does the mail bag reach the ground?</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>Given Variables</h2>
+      <p>\(h(t)=3.00t^3\)</p>
+      <p>\(t_{release}=2.00\,s\)</p>
+      <p>\(g=9.8\,m/s^2\)</p>
+      <p>\(h_f=0\,m\)</p>
+      <h2>FORMULAS USED</h2>
+      <p><strong>Instantaneous Velocity</strong>: \(v_{inst}=\frac{dx}{dt}\)</p>
+      <p>Here, \(x\) is height, so \(v_{inst}=\frac{dh}{dt}\)</p>
+      <p><strong>Final Displacement with Velocity and Acceleration</strong>: \(x_f=x_i+v_it+\frac{1}{2}a_xt^2\)</p>
+      <p><strong>Objects in Freefall</strong>: acceleration is \(-g\)</p>
+    </div>
+    <div class="card">
+      <h2>Visual</h2>
+      <svg viewBox="0 0 460 320" role="img" aria-label="Mailbag starts high with upward speed, then curves down to ground">
+        <line class="ground" x1="40" y1="285" x2="420" y2="285"></line>
+        <path class="path" d="M120 205 C155 150 220 125 285 165 C345 205 382 250 398 285"></path>
+        <circle class="marker" cx="120" cy="205" r="8"></circle>
+        <circle class="marker" cx="398" cy="285" r="8"></circle>
+        <text class="note" x="84" y="190">release: 24.0 m</text>
+        <text class="note" x="290" y="306">ground</text>
+        <text class="note" x="175" y="112">v_i = 36.0 m/s up</text>
+      </svg>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Steps</h2>
+    <p>\(h_i=3.00t^3=3.00(2.00)^3=24.0\,m\)</p>
+    <p>\(v_{inst}=\frac{dx}{dt}\), so here \(v_{inst}=\frac{dh}{dt}\)</p>
+    <p>\(v_{inst}=\frac{d(3.00t^3)}{dt}=9.00t^2=9.00(2.00)^2=36.0\,m/s\)</p>
+    <p>\(\Delta t=t_f-t_0=t-0=t\)</p>
+    <p>\(h_f=h_i+v_{inst}t+\frac{1}{2}at^2\)</p>
+    <p>\(0=24.0+36.0t+\frac{1}{2}(-9.8)t^2\)</p>
+    <p>\(0=24.0+36.0t-4.9t^2\)</p>
+    <p>\(4.9t^2-36.0t-24.0=0\)</p>
+    <p>\(t=\frac{36.0+\sqrt{(-36.0)^2-4(4.9)(-24.0)}}{2(4.9)}=7.96209813\,s\)</p>
+  </section>
+  <section class="card">
+    <h2>Ans</h2>
+    <p>\(7.96\,s\)</p>
+  </section>
+</main>
+</body>
+</html>

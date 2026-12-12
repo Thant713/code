@@ -1,0 +1,29 @@
+NAME(Print)
+
+1. Vector A has a magnitude of 15 units and points in the negative x-direction. Find x and y components.
+Ans: Method 1 (Pythagoras):
+15 = sqrt(x² + y²)
+15² = x² + y²
+225 = x² + y²
+negative x-direction: y = 0
+225 = x², x = -15
+A_vec = (-15 i + 0 j) units
+
+Method 2 (components):
+θ = 180°
+A_x = 15 cos 180° = -15
+A_y = 15 sin 180° = 0
+A_vec = (-15 i + 0 j) units
+
+
+
+ 2. Vector A has a magnitude of 10.00 units and makes an angle of 30.0° with the negative x-axis to the counterclockwise direction. Vector  B also has  a magnitude of 10.00 units and is directed along the negative y-axis. Using method of components find , (a) the magnitude of the  vector sum  C=A -2B (b) dirction for the C=A -2B
+
+
+
+
+
+
+
+3. The components of vector A  are given as follows: Ax = -4   Ay = 5
+ What is the angle between vector A  and positive direction of x – axis?

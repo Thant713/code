@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector Magnitude and Direction</title>
+  <link rel="stylesheet" href="../assets/physics-lesson.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main>
+  <h1>Vector Magnitude and Direction</h1>
+  <section class="card">
+    <h2>Problem</h2>
+    <p>8. Let \(V1 = -6.0\,iN + 8.0\,jN\) and \(V2 = -4.5\,iN - 5.0\,jN\). Determine the magnitude and direction of (a) \(V1\) (b) \(V2\), (c) \(V1 - V2\)</p>
+  </section>
+  <section class="card">
+    <h2>Given Variables</h2>
+    <p>\(V1\)'s x \(= -6.0\,N\), \(V1\)'s y \(= 8.0\,N\)</p>
+    <p>\(V2\)'s x \(= -4.5\,N\), \(V2\)'s y \(= -5.0\,N\)</p>
+  </section>
+  <section class="card">
+    <h2>FORMULAS USED</h2>
+    <p>Vector Components, Length: \(A = \sqrt{A_x^2 + A_y^2}\)</p>
+    <p>Vector Components, Direction: \(\theta = \tan^{-1}(A_y / A_x)\)</p>
+    <p>Unit Vectors: \(A_{vec} = A_x i + A_y j\)</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>Visual</h2>
+      <svg viewBox="-90 -90 180 180" role="img" aria-label="Vector plot">
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1b4d89"/></marker></defs>
+        <line x1="-80" y1="0" x2="80" y2="0" stroke="#b9b0a2"/><line x1="0" y1="80" x2="0" y2="-80" stroke="#b9b0a2"/>
+        <text x="72" y="-4" font-size="6">+x N</text><text x="4" y="-72" font-size="6">+y N</text>
+        <line x1="0" y1="0" x2="-60" y2="-80" stroke="#1b4d89" stroke-width="3" marker-end="url(#arrow)"/><text x="-82" y="-78" font-size="7">V1 (-6.0, 8.0)</text>
+        <line x1="0" y1="0" x2="-45" y2="50" stroke="#7a2e2e" stroke-width="3" marker-end="url(#arrow)"/><text x="-86" y="58" font-size="7">V2 (-4.5, -5.0)</text>
+        <line x1="0" y1="0" x2="-15" y2="-70" stroke="#2f6f44" stroke-width="3" marker-end="url(#arrow)"/><text x="-62" y="-61" font-size="7">V1 - V2 (-1.5, 13.0)</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h2>Answers</h2>
+      <p>(a) \(|V1| = 10.0\,N\), \(\theta = 126.9^\circ\)</p>
+      <p>(b) \(|V2| = 6.727\,N\), \(\theta = -132.0^\circ\)</p>
+      <p>(c) \(|V1 - V2| = 13.09\,N\), \(\theta = 96.6^\circ\)</p>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Steps</h2>
+    <p>\((a)\ V1_{vec} = (\text{V1's x})i + (\text{V1's y})j\)</p>
+    <p>\(= -6.0 i + 8.0 j\)</p>
+    <p>\(|V1| = \sqrt{(\text{V1's x})^2 + (\text{V1's y})^2}\)</p>
+    <p>\(= \sqrt{(-6.0)^2 + (8.0)^2}\)</p>
+    <p>\(= \sqrt{36.0 + 64.0}\)</p>
+    <p>\(= \sqrt{100.0}\)</p>
+    <p>\(= 10.0\,N\)</p>
+    <p>\(\theta = \tan^{-1}(\text{V1's y} / \text{V1's x})\)</p>
+    <p>\(\tan^{-1}(8.0 / -6.0) = -53.1^\circ\)</p>
+    <p>V1 is in quadrant II, so \(\theta = -53.1^\circ + 180^\circ\)</p>
+    <p>\(= 126.9^\circ\)</p>
+    <p>\((b)\ V2_{vec} = (\text{V2's x})i + (\text{V2's y})j\)</p>
+    <p>\(= -4.5 i - 5.0 j\)</p>
+    <p>\(|V2| = \sqrt{(\text{V2's x})^2 + (\text{V2's y})^2}\)</p>
+    <p>\(= \sqrt{(-4.5)^2 + (-5.0)^2}\)</p>
+    <p>\(= \sqrt{20.25 + 25.0}\)</p>
+    <p>\(= \sqrt{45.25}\)</p>
+    <p>\(= 6.727\,N\)</p>
+    <p>\(\theta = \tan^{-1}(\text{V2's y} / \text{V2's x})\)</p>
+    <p>\(\tan^{-1}(-5.0 / -4.5) = 48.0^\circ\)</p>
+    <p>V2 is in quadrant III, so \(\theta = 48.0^\circ - 180^\circ\)</p>
+    <p>\(= -132.0^\circ\)</p>
+    <p>\((c)\ V1 - V2 = (-6.0 i + 8.0 j) - (-4.5 i - 5.0 j)\)</p>
+    <p>\(= (-6.0 - -4.5)i + (8.0 - -5.0)j\)</p>
+    <p>\(= -1.5 i + 13.0 j\)</p>
+    <p>\(|V1 - V2| = \sqrt{(-1.5)^2 + (13.0)^2}\)</p>
+    <p>\(= \sqrt{2.25 + 169.0}\)</p>
+    <p>\(= \sqrt{171.25}\)</p>
+    <p>\(= 13.09\,N\)</p>
+    <p>\(\theta = \tan^{-1}(13.0 / -1.5)\)</p>
+    <p>\(\tan^{-1}(13.0 / -1.5) = -83.4^\circ\)</p>
+    <p>V1 - V2 is in quadrant II, so \(\theta = -83.4^\circ + 180^\circ\)</p>
+    <p>\(= 96.6^\circ\)</p>
+  </section>
+</main>
+</body>
+</html>

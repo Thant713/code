@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Integral 15</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script>
+      window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .card { border: 1px solid var(--rule); background: #fff; padding: .8rem 1rem; }
+      .math-steps { background: #fff; border: 1px solid var(--rule); padding: 1rem 1.2rem; }
+      .math-steps p { margin: 1rem 0; }
+      .comment { color: var(--muted); font-size: .92rem; border-left: 3px solid var(--faint); padding-left: .8rem; }
+      @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap wide">
+      <h1>Integral 15</h1>
+      <p class="sub">MAT 302 &middot; definite integral &middot; rewrite radicals as powers</p>
+
+      <h2>Problem</h2>
+      <p>\[15.\ \int_{1}^{4}\frac{u - 2}{\sqrt{u}}\,du\]</p>
+
+      <h2>Given</h2>
+      <div class="grid">
+        <div class="card">\[a = 1,\quad b = 4\]</div>
+        <div class="card">\[f(u) = \frac{u - 2}{\sqrt{u}}\]</div>
+      </div>
+
+      <h2>FORMULAS USED</h2>
+      <div class="math-steps">
+        <p>\[\sqrt{u} = u^{1/2}\]</p>
+        <p>\[\frac{1}{\sqrt{u}} = \frac{1}{u^{1/2}} = u^{-1/2}\]</p>
+        <p>\[\frac{u^a}{u^b} = u^{a-b}\]</p>
+        <p>\[\int u^n\,du = \frac{u^{n+1}}{n+1}\]</p>
+        <p>\[\int_a^b f(u)\,du = F(b) - F(a)\]</p>
+      </div>
+
+      <h2>Steps</h2>
+      <div class="math-steps">
+        <p class="comment">Split the fraction into two fractions.</p>
+        <p>\[\int_{1}^{4}\frac{u - 2}{\sqrt{u}}\,du\]</p>
+        <p>\[\int_{1}^{4}\left(\frac{u}{\sqrt{u}} - \frac{2}{\sqrt{u}}\right)du\]</p>
+
+        <p class="comment">Rewrite \(\sqrt{u}\) as \(u^{1/2}\), so the power rule can be used.</p>
+        <p>\[\int_{1}^{4}\left(\frac{u^1}{u^{1/2}} - \frac{2}{u^{1/2}}\right)du\]</p>
+
+        <p class="comment">For the first term, divide powers with the same base by subtracting exponents.</p>
+        <p>\[\frac{u^1}{u^{1/2}} = u^{1-(1/2)}\]</p>
+        <p>\[u^{1-(1/2)} = u^{1/2}\]</p>
+
+        <p class="comment">For the second term, moving \(u^{1/2}\) from denominator to numerator makes the exponent negative.</p>
+        <p>\[\frac{2}{u^{1/2}} = 2u^{-1/2}\]</p>
+
+        <p class="comment">Now the integral is ready for the power rule.</p>
+        <p>\[\int_{1}^{4}\left(u^{1/2} - 2u^{-1/2}\right)du\]</p>
+
+        <p class="comment">Apply the power rule to \(u^{1/2}\).</p>
+        <p>\[u^{1/2} \to \frac{u^{(1/2)+1}}{(1/2)+1}\]</p>
+        <p>\[\frac{u^{3/2}}{3/2}\]</p>
+        <p>\[\frac{2}{3}u^{3/2}\]</p>
+
+        <p class="comment">Apply the power rule to \(-2u^{-1/2}\). Keep the \(-2\) in front.</p>
+        <p>\[-2u^{-1/2} \to -2\frac{u^{(-1/2)+1}}{(-1/2)+1}\]</p>
+        <p>\[-2\frac{u^{1/2}}{1/2}\]</p>
+        <p>\[-4u^{1/2}\]</p>
+
+        <p class="comment">This is the antiderivative.</p>
+        <p>\[F(u) = \frac{2}{3}u^{3/2} - 4u^{1/2}\]</p>
+
+        <p class="comment">Plug in the upper bound first.</p>
+        <p>\[F(4) = \frac{2}{3}(4)^{3/2} - 4(4)^{1/2}\]</p>
+        <p>\[F(4) = \frac{2}{3}(8) - 4(2)\]</p>
+        <p>\[F(4) = \frac{16}{3} - 8\]</p>
+        <p>\[F(4) = -\frac{8}{3}\]</p>
+
+        <p class="comment">Plug in the lower bound second.</p>
+        <p>\[F(1) = \frac{2}{3}(1)^{3/2} - 4(1)^{1/2}\]</p>
+        <p>\[F(1) = \frac{2}{3}(1) - 4(1)\]</p>
+        <p>\[F(1) = \frac{2}{3} - 4\]</p>
+        <p>\[F(1) = -\frac{10}{3}\]</p>
+
+        <p class="comment">Use upper minus lower.</p>
+        <p>\[F(4) - F(1) = -\frac{8}{3} - \left(-\frac{10}{3}\right)\]</p>
+        <p>\[F(4) - F(1) = -\frac{8}{3} + \frac{10}{3}\]</p>
+        <p>\[F(4) - F(1) = \frac{2}{3}\]</p>
+      </div>
+
+      <h2>Ans</h2>
+      <p>\[\frac{2}{3}\]</p>
+
+      <p class="foot">Primary source: OpenStax Calculus Vol 1, §5.3 Fundamental Theorem of Calculus. Ask followups if the exponent rewrite is the unclear part.</p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unit Circle Values</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script>
+      window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+      .math-steps { background: #fff; border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 1rem 0; }
+      .math-steps p { margin: 1rem 0; }
+      table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .96rem; }
+      td, th { border-bottom: 1px solid var(--rule); padding: .45rem; text-align: left; }
+      .comment { color: var(--muted); font-size: .92rem; border-left: 3px solid var(--faint); padding-left: .8rem; }
+      .label { font-family: "SF Mono", "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: var(--ink); }
+      .muted { fill: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap wide">
+      <h1>Unit Circle Values</h1>
+      <p class="sub">MAT 302 &middot; the sine and cosine values needed for definite integrals</p>
+
+      <h2>What To Know</h2>
+      <div class="math-steps">
+        <p class="comment">A unit-circle point is \((\cos\theta,\sin\theta)\).</p>
+        <p>\[\cos\theta = \text{x-coordinate}\]</p>
+        <p>\[\sin\theta = \text{y-coordinate}\]</p>
+      </div>
+
+      <h2>Visual</h2>
+      <figure>
+        <svg viewBox="0 0 720 520" role="img" aria-label="Unit circle with important exam angles labeled">
+          <line x1="80" y1="260" x2="640" y2="260" stroke="#777" stroke-width="1.5" />
+          <line x1="360" y1="480" x2="360" y2="40" stroke="#777" stroke-width="1.5" />
+          <circle cx="360" cy="260" r="190" fill="none" stroke="#1f5fa8" stroke-width="3" />
+          <text x="646" y="254" class="label">x = cosθ</text>
+          <text x="368" y="38" class="label">y = sinθ</text>
+
+          <circle cx="550" cy="260" r="5" fill="#c0392b" />
+          <text x="560" y="250" class="label">0, 2π</text>
+          <text x="560" y="272" class="label muted">(1, 0)</text>
+
+          <circle cx="360" cy="70" r="5" fill="#c0392b" />
+          <text x="372" y="76" class="label">π/2</text>
+          <text x="372" y="96" class="label muted">(0, 1)</text>
+
+          <circle cx="170" cy="260" r="5" fill="#c0392b" />
+          <text x="101" y="250" class="label">π</text>
+          <text x="82" y="272" class="label muted">(-1, 0)</text>
+
+          <circle cx="360" cy="450" r="5" fill="#c0392b" />
+          <text x="372" y="452" class="label">3π/2</text>
+          <text x="372" y="472" class="label muted">(0, -1)</text>
+
+          <circle cx="525" cy="165" r="4" fill="#1e8449" />
+          <text x="536" y="158" class="label">π/6</text>
+          <text x="536" y="178" class="label muted">(√3/2, 1/2)</text>
+
+          <circle cx="494" cy="126" r="4" fill="#1e8449" />
+          <text x="504" y="118" class="label">π/4</text>
+          <text x="504" y="138" class="label muted">(√2/2, √2/2)</text>
+
+          <circle cx="455" cy="95" r="4" fill="#1e8449" />
+          <text x="466" y="92" class="label">π/3</text>
+          <text x="466" y="112" class="label muted">(1/2, √3/2)</text>
+        </svg>
+        <figcaption>Each point is \((\cos\theta,\sin\theta)\). For \(\pi\), the point is \((-1,0)\), so \(\cos\pi=-1\).</figcaption>
+      </figure>
+
+      <h2>Axis Values</h2>
+      <table>
+        <tr><th>angle</th><th>point</th><th>cos</th><th>sin</th></tr>
+        <tr><td>\(0\)</td><td>\((1,0)\)</td><td>\(1\)</td><td>\(0\)</td></tr>
+        <tr><td>\(\pi/2\)</td><td>\((0,1)\)</td><td>\(0\)</td><td>\(1\)</td></tr>
+        <tr><td>\(\pi\)</td><td>\((-1,0)\)</td><td>\(-1\)</td><td>\(0\)</td></tr>
+        <tr><td>\(3\pi/2\)</td><td>\((0,-1)\)</td><td>\(0\)</td><td>\(-1\)</td></tr>
+        <tr><td>\(2\pi\)</td><td>\((1,0)\)</td><td>\(1\)</td><td>\(0\)</td></tr>
+      </table>
+
+      <h2>Special Angle Values</h2>
+      <table>
+        <tr><th>angle</th><th>cos</th><th>sin</th></tr>
+        <tr><td>\(\pi/6\)</td><td>\(\sqrt{3}/2\)</td><td>\(1/2\)</td></tr>
+        <tr><td>\(\pi/4\)</td><td>\(\sqrt{2}/2\)</td><td>\(\sqrt{2}/2\)</td></tr>
+        <tr><td>\(\pi/3\)</td><td>\(1/2\)</td><td>\(\sqrt{3}/2\)</td></tr>
+      </table>
+
+      <h2>How It Hits Integrals</h2>
+      <div class="math-steps">
+        <p class="comment">For problem 23, the antiderivative has \(-\cos x\), so you need \(\cos\pi\) and \(\cos0\).</p>
+        <p>\[\cos\pi = -1\]</p>
+        <p>\[-\cos\pi = -(-1) = 1\]</p>
+        <p>\[\cos0 = 1\]</p>
+        <p>\[-\cos0 = -(1) = -1\]</p>
+      </div>
+
+      <h2>Minimum Exam Set</h2>
+      <div class="math-steps">
+        <p>\[0,\ \pi/6,\ \pi/4,\ \pi/3,\ \pi/2,\ \pi,\ 3\pi/2,\ 2\pi\]</p>
+      </div>
+
+      <p class="foot">Primary source: OpenStax Calculus Vol 1, Appendix A trigonometric values. Ask followups if radians or coordinates are the unclear part.</p>
+    </div>
+  </body>
+</html>

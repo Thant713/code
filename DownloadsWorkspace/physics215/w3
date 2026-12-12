@@ -1,0 +1,49 @@
+1. (I) What net force is needed to accelerate a 45@kg sled at
+1.4 m>s2 on horizontal frictionless ice?
+Ans: F = ma = 45 x 1.4 = 63 N
+
+3. (I) How much tension must a rope withstand if it is used
+to accelerate a 1210-kg car horizontally along a frictionless
+surface at 1.35 m>s2?
+Ans: F = ma = 1210 x 1.35 = ~1.63 x 10^3 N
+
+13. (II) A 20.0-kg box rests on a table. (a) What is the weight
+of the box and the normal force acting on it? (b) A 10.0-kg
+box is placed on top of the 20.0-kg box, as shown in Fig. 4 9 36.
+Determine the normal force that the table exerts on the 20.0-kg
+box and the normal force that the 20.0-kg box exerts on the
+10.0-kg box.
+Ans: (a) W = mg = 20.0(9.80) = 196 N, F_N = 196 N
+(b) table on 20.0-kg box: F_N = (20.0 + 10.0)(9.80) = 294 N, 20.0-kg on 10.0-kg box: F_N = 10.0(9.80) = 98.0 N
+
+15. (II) A 14.0-kg bucket is lowered vertically by a rope in
+which there is 132 N of tension at a given instant. What is
+the acceleration of the bucket? Is it up or down?
+Ans: a = g - T/m = 9.80 - 132/14.0 = ~0.37 m/s^2, downward
+
+41. (II) A mass m is at rest on a horizontal frictionless surface
+at t = 0. Then a constant force f0 acts on it for a time t0.
+Suddenly the force doubles to 2f0 and remains constant
+until t = 2 t0. Determine the total distance traveled from
+t = 0 to t = 2 t0
+Ans: d = (1/2)(f_0/m)t_0^2 + (f_0/m)t_0^2 + (f_0/m)t_0^2 = (5/2)(f_0 t_0^2)/m
+
+45. (II) The block shown in Fig. 4 9 45 has mass m = 7.0 kg and
+lies on a fixed smooth frictionless plane tilted at an angle
+u = 22.0° to the horizontal. (a) Determine the acceleration
+of the block as it slides down the plane. (b) If the block starts
+from rest 12.0 m up the plane from its base, what will be the
+block’s speed when it reaches the bottom of the incline?
+Ans: (a) a = g sin θ = 9.80 sin 22.0° = 3.67 m/s^2
+(b) v = sqrt(2 a d) = sqrt(2(3.67)(12.0)) = 9.39 m/s
+
+55. (II) Figure 4 9 49 shows a block (mass mA) on a smooth
+horizontal surface, connected by a thin cord that passes over
+a pulley to a second block (mB), which hangs vertically.
+(a) Draw a free-body diagram for each block, showing the
+force of gravity on each, the force (tension) exerted by the
+cord, and any normal force. (b) Apply Newton’s second law
+to find formulas for the acceleration of the system and for
+the tension in the cord. Ignore friction and the masses of the
+pulley and cord
+Ans: (b) mA: T = mA a, mB: mB g - T = mB a, so a = mB g/(mA + mB), T = mA mB g/(mA + mB)

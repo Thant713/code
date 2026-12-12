@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Long Jumper Projectile</title>
+  <link rel="stylesheet" href="../assets/physics-lesson.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main>
+  <h1>Long Jumper Projectile</h1>
+  <section class="card">
+    <h2>Problem</h2>
+    <p>12. A long jumper (Fig. 4.12) leaves the ground at an angle of 20.08 above the horizontal and at a speed of 11.0 m/s. (A) How far does he jump in the horizontal direction? (7.94 m) (B) What is the maximum height reached? (0,.722 m)</p>
+  </section>
+  <section class="card">
+    <h2>Given Variables</h2>
+    <p>\(v_i = 11.0\,m/s\), \(\theta = 20.08^\circ\), vertical part of \(r_i = 0\,m\), vertical part of \(r_f = 0\,m\), \(g = -9.8\,m/s^2\)</p>
+  </section>
+  <section class="card">
+    <h2>FORMULAS USED</h2>
+    <p>Projectile Motion, Initial Horizontal Velocity: \(v_{xi} = v_i \cos \theta\)</p>
+    <p>Projectile Motion, Initial Vertical Velocity: \(v_{yi} = v_i \sin \theta\)</p>
+    <p>Projectile Motion, Position: \(r_f = r_i + v_i t + (1/2)gt^2\)</p>
+    <p>Final Velocity: \(v_f = v_i + gt\)</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>Visual</h2>
+      <svg viewBox="0 0 380 210" role="img" aria-label="Long jumper follows a shallow projectile arc and lands at 7.94 meters">
+        <defs><marker id="arrow" markerWidth="3" markerHeight="3" refX="2.7" refY="1.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L3,1.5 L0,3 Z" fill="#1b4d89"/></marker></defs>
+        <line x1="40" y1="165" x2="340" y2="165" stroke="#b9b0a2" stroke-width="1"/>
+        <path d="M50 165 C115 94, 238 94, 315 165" fill="none" stroke="#1b4d89" stroke-width="1.8"/>
+        <line x1="50" y1="165" x2="93" y2="149" stroke="#1b4d89" stroke-width="1.3" marker-end="url(#arrow)"/>
+        <line x1="50" y1="165" x2="315" y2="165" stroke="#2f6f44" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="182" y1="165" x2="182" y2="104" stroke="#7a2e2e" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="96" y="148" font-size="12">11.0 m/s at 20.08°</text>
+        <text x="151" y="186" font-size="12">7.94 m</text>
+        <text x="188" y="133" font-size="12">0.722 m</text>
+        <circle cx="315" cy="165" r="3" fill="#2f6f44"/>
+      </svg>
+    </div>
+    <div class="card">
+      <h2>Ans</h2>
+      <p>(A) \(7.94\,m\)</p>
+      <p>(B) \(0.722\,m\)</p>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Steps</h2>
+    <p>\(v_{xi} = v_i \cos \theta\)</p>
+    <p>\(v_{yi} = v_i \sin \theta\)</p>
+    <p>\(v_{xi} = 11.0 \cos 20.08^\circ\)</p>
+    <p>\(= 10.3314615322\,m/s\)</p>
+    <p>\(v_{yi} = 11.0 \sin 20.08^\circ\)</p>
+    <p>\(= 3.7749124515\,m/s\)</p>
+    <p>\(r_f = r_i + v_i t + (1/2)gt^2\)</p>
+    <p>Vertical part: \(r_f = r_i + v_{yi}t + (1/2)gt^2\)</p>
+    <p>\(0 = 0 + 3.7749124515t + (1/2)(-9.8)t^2\)</p>
+    <p>\(0 = 3.7749124515t - 4.9t^2\)</p>
+    <p>\(t = 3.7749124515 / 4.9\)</p>
+    <p>\(= 0.7703902962\,s\)</p>
+    <p>Horizontal part: \(r_f = r_i + v_{xi}t\)</p>
+    <p>\(r_f = 0 + 10.3314615322(0.7703902962)\)</p>
+    <p>\(= 7.9588973558\,m\)</p>
+    <p>At maximum height, vertical \(v_f = 0\).</p>
+    <p>Vertical part: \(v_f = v_{yi} + gt\)</p>
+    <p>\(0 = 3.7749124515 + (-9.8)t\)</p>
+    <p>\(t = 3.7749124515 / 9.8\)</p>
+    <p>\(= 0.3851951481\,s\)</p>
+    <p>Vertical part: \(r_f = r_i + v_{yi}t + (1/2)gt^2\)</p>
+    <p>\(r_f = 0 + 3.7749124515(0.3851951481) + (1/2)(-9.8)(0.3851951481)^2\)</p>
+    <p>\(= 0.7268307586\,m\)</p>
+  </section>
+</main>
+</body>
+</html>

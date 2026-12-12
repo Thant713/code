@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Components cheat sheet</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Components cheat sheet</h1>
+      <p class="sub">
+        PHYS 215 &middot; Giancoli Ch2 method of components &middot; one page,
+        prints
+      </p>
+
+      <p>
+        Notation only. The working lives in the <code>Steps</code> block of each
+        answer. Confirmed working for problem 2 in <code>physics215/q1</code>.
+      </p>
+
+      <h2>The two formulas</h2>
+
+      <pre><code>A_x = A cos θ        number, no i, no j
+A_y = A sin θ        number, no i, no j
+
+A_vec = A_x i + A_y j        i and j appear here only</code></pre>
+
+      <p>
+        <code>A</code> is the magnitude. It is not optional. Omit it and you
+        have written the unit vector &uacute;, which is always length 1.
+      </p>
+
+      <h2>Back the other way</h2>
+
+      <pre><code>|V| = sqrt(V_x^2 + V_y^2)
+
+θ  = arctan(V_y / V_x)
+θ  = θ + 180°   if V_x < 0 and V_y > 0   (quadrant 2)
+θ  = θ - 180°   if V_x < 0 and V_y < 0   (quadrant 3)</code></pre>
+
+      <p>
+        Check the quadrant from the signs before you accept <code>arctan</code>.
+        It only ever returns values from -90&deg; to +90&deg;.
+      </p>
+
+      <h2>Standard angle convention</h2>
+
+      <p>
+        In this workspace, angles are counterclockwise from the
+        <b>positive</b> x-axis, 0&deg; to 360&deg;.
+      </p>
+
+      <table
+        style="
+          width: 100%;
+          font-size: 0.85rem;
+          border-collapse: collapse;
+          margin: 0.8rem 0;
+        "
+      >
+        <tr style="border-bottom: 1px solid var(--rule)">
+          <td style="padding: 0.3rem 0"><b>direction</b></td>
+          <td><b>&theta;</b></td>
+          <td><b>quadrant</b></td>
+          <td><b>signs</b></td>
+        </tr>
+        <tr>
+          <td style="padding: 0.25rem 0">+x, right</td>
+          <td>0&deg;</td>
+          <td>1</td>
+          <td>A_x +, A_y +</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.25rem 0">+y, up</td>
+          <td>90&deg;</td>
+          <td>1</td>
+          <td>A_x +, A_y +</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.25rem 0">-x, left</td>
+          <td>180&deg;</td>
+          <td>2</td>
+          <td>A_x -, A_y +</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.25rem 0">-y, down</td>
+          <td>270&deg;</td>
+          <td>3</td>
+          <td>A_x -, A_y -</td>
+        </tr>
+      </table>
+
+      <div class="flag">
+        <p>
+          <strong
+            >Angles stated off a negative axis need converting first.</strong
+          >
+          "30.0&deg; from the negative x-axis, counterclockwise" is 180&deg; +
+          30.0&deg; = 210&deg;, not 30.0&deg;. A vector "along the negative
+          y-axis" is 270&deg; with no arithmetic needed.
+        </p>
+      </div>
+
+      <h2>Combining vectors</h2>
+
+      <p>
+        Never add the vectors. Add the components, then recover magnitude and
+        direction.
+      </p>
+
+      <pre><code>C = A - 2B
+
+C_x = A_x - 2B_x      one x column
+C_y = A_y - 2B_y      one y column</code></pre>
+
+      <p>
+        The number in front of a vector multiplies both its components.
+        <code>2B</code> means <code>(2B_x, 2B_y)</code>, magnitude doubled,
+        direction unchanged.
+      </p>
+
+      <figure>
+        <svg
+          viewBox="0 0 640 300"
+          role="img"
+          aria-label="Worked figure for C = A - 2B with the 30 degree angle marked off the negative x-axis"
+        >
+          <defs>
+            <marker
+              id="a"
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,1 L9,5 L0,9 z" fill="#8a8a8a" />
+            </marker>
+            <marker
+              id="x"
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,1 L9,5 L0,9 z" fill="#c0392b" />
+            </marker>
+            <marker
+              id="y"
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,1 L9,5 L0,9 z" fill="#1e8449" />
+            </marker>
+            <marker
+              id="v"
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path d="M0,1 L9,5 L0,9 z" fill="#1f5fa8" />
+            </marker>
+          </defs>
+          <line
+            x1="40"
+            y1="215"
+            x2="600"
+            y2="215"
+            stroke="#8a8a8a"
+            stroke-width="1.4"
+            marker-end="url(#a)"
+          />
+          <line
+            x1="140"
+            y1="285"
+            x2="140"
+            y2="20"
+            stroke="#8a8a8a"
+            stroke-width="1.4"
+            marker-end="url(#a)"
+          />
+          <text
+            x="600"
+            y="231"
+            font-size="12"
+            fill="#6b6b6b"
+            font-family="monospace"
+          >
+            +x
+          </text>
+          <text
+            x="147"
+            y="26"
+            font-size="12"
+            fill="#6b6b6b"
+            font-family="monospace"
+          >
+            +y
+          </text>
+          <text
+            x="30"
+            y="231"
+            font-size="12"
+            fill="#a8a29a"
+            font-family="monospace"
+          >
+            -x
+          </text>
+          <text
+            x="147"
+            y="281"
+            font-size="12"
+            fill="#a8a29a"
+            font-family="monospace"
+          >
+            -y
+          </text>
+
+          <!-- -x reference and the 30 deg arc -->
+          <line
+            x1="140"
+            y1="215"
+            x2="80"
+            y2="215"
+            stroke="#c9c2b6"
+            stroke-width="1.2"
+            stroke-dasharray="3 3"
+          />
+          <path
+            d="M80,215 A60,60 0 0,0 88.04,245"
+            fill="none"
+            stroke="#b8860b"
+            stroke-width="1.8"
+          />
+          <text
+            x="66"
+            y="262"
+            font-size="12"
+            fill="#b8860b"
+            font-family="monospace"
+          >
+            30.0&#176;
+          </text>
+
+          <!-- A: 10.00 at 210 deg, scale 6 -->
+          <line
+            x1="140"
+            y1="215"
+            x2="88.04"
+            y2="245"
+            stroke="#1f5fa8"
+            stroke-width="3"
+            marker-end="url(#v)"
+          />
+          <text
+            x="76"
+            y="252"
+            font-size="14"
+            fill="#1f5fa8"
+            font-family="monospace"
+          >
+            A
+          </text>
+
+          <!-- B: 10.00 at 270 deg -->
+          <line
+            x1="140"
+            y1="215"
+            x2="140"
+            y2="275"
+            stroke="#8a8a8a"
+            stroke-width="2"
+            marker-end="url(#a)"
+          />
+          <text
+            x="128"
+            y="270"
+            font-size="13"
+            fill="#8a8a8a"
+            font-family="monospace"
+            text-anchor="end"
+          >
+            B
+          </text>
+
+          <!-- projections for A -->
+          <line
+            x1="88.04"
+            y1="245"
+            x2="88.04"
+            y2="215"
+            stroke="#b9b2a7"
+            stroke-width="1.2"
+            stroke-dasharray="4 3"
+          />
+          <line
+            x1="88.04"
+            y1="245"
+            x2="140"
+            y2="245"
+            stroke="#b9b2a7"
+            stroke-width="1.2"
+            stroke-dasharray="4 3"
+          />
+          <line
+            x1="140"
+            y1="215"
+            x2="88.04"
+            y2="215"
+            stroke="#c0392b"
+            stroke-width="2.5"
+            marker-end="url(#x)"
+          />
+          <text
+            x="114"
+            y="210"
+            font-size="12"
+            fill="#c0392b"
+            font-family="monospace"
+            text-anchor="middle"
+          >
+            A_x
+          </text>
+          <line
+            x1="140"
+            y1="215"
+            x2="140"
+            y2="245"
+            stroke="#1e8449"
+            stroke-width="2.5"
+            marker-end="url(#y)"
+          />
+          <text
+            x="136"
+            y="234"
+            font-size="12"
+            fill="#1e8449"
+            font-family="monospace"
+            text-anchor="end"
+          >
+            A_y
+          </text>
+        </svg>
+        <figcaption>
+          A at 210&deg; with its projections. The dashed line to the left is the
+          negative x-axis, and the arc shows where 30.0&deg; is measured from.
+        </figcaption>
+      </figure>
+
+      <h2>Output format</h2>
+
+      <pre><code>|v| = 11.6 units, θ = -35.9°          magnitude then direction
+21.3 units at 168.3°                  plane vectors
+(173 i - 375 j) m                     components</code></pre>
+
+      <div class="foot">
+        <p>
+          Back to
+          <a href="../lessons/0001-see-the-components.html"
+            >seeing the components</a
+          >. Primary source for the notation:
+          <a
+            href="https://openstax.org/books/university-physics-volume-1/pages/2-2-coordinate-systems-and-components-of-a-vector"
+            >OpenStax University Physics Vol 1, &sect;2.2</a
+          >.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

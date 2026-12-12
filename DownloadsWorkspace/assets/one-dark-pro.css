@@ -1,0 +1,50 @@
+/* Local One Dark Pro treatment for lessons that opt in. */
+body.theme-dark {
+  --ink: #abb2bf;
+  --muted: #9da5b4;
+  --faint: #4b5263;
+  --rule: #3e4451;
+  --paper: #282c34;
+  --accent: #61afef;
+  --xcol: #e06c75;
+  --ycol: #98c379;
+  --vcol: #61afef;
+  --warn: #e5c07b;
+  color-scheme: dark;
+}
+body.theme-dark .math-steps,
+body.theme-dark .workshop,
+body.theme-dark .readout {
+  background: #21252b;
+  border-color: var(--rule);
+}
+body.theme-dark .readout,
+body.theme-dark .workshop { color: var(--ink); }
+body.theme-dark button,
+body.theme-dark select {
+  background: #2c313a;
+  color: #d7dae0;
+  border: 1px solid #5c6370;
+  border-radius: 3px;
+}
+body.theme-dark button:hover,
+body.theme-dark select:focus-visible,
+body.theme-dark button:focus-visible { border-color: var(--accent); }
+body.theme-dark code { background: #3e4451; color: #e5c07b; }
+body.theme-dark .plot .axis { stroke: #abb2bf; }
+body.theme-dark .plot .curve { stroke: #61afef; }
+body.theme-dark .plot .boundary { stroke: #abb2bf; }
+body.theme-dark .plot .slice { stroke: #ff9e64; }
+body.theme-dark .plot .gap { stroke: #98c379; }
+body.theme-dark .plot .region { fill: #35465a; }
+body.theme-dark .plot text { fill: #d7dae0; }
+body.theme-dark .plot #edge { fill: #ff9e64; }
+body.theme-dark .plot #rings + path { stroke: #ff9e64; }
+body.theme-dark .plot .ring { fill: #61afef; stroke: #86bce7; }
+body.theme-dark .plot .ring.selected { fill: #ff9e64; stroke: #ffbd93; }
+body.theme-dark .plot svg > path[stroke="#aaa"] { stroke: #7b8494; }
+body.theme-dark .plot svg > path[stroke="#555"] { stroke: #abb2bf; }
+body.theme-dark .workshop .feedback { color: #98c379; }
+@media print {
+  body.theme-dark { background: #fff; color: #1a1a1a; color-scheme: light; }
+}

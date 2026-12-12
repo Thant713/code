@@ -1,0 +1,183 @@
+Thant Naing Aung
+Ch 1---------------------------------------------------------------------------
+
+1. (I) How many significant figures do each of the ­following
+numbers have: (a) 777, (b) 81.60, (c) 7.03, (d) 0.03, (e) 0.0086,
+(f ) 6465, and (g) 8700?
+Ans: (a) 3, (b) 4, (c) 3, (d) 1, (e) 2, (f) 4, (g) 2
+
+2. (I) Write the following numbers in powers of 10 notation:
+(a) 5.859, (b) 21.8, (c) 0.0068, (d) 328.65, (e) 0.219, (f ) 444.
+Ans: (a) 5.859 x 10^0, (b) 2.18 x 10^1, (c) 6.8 x 10^-3, (d) 3.2865 x 10^2, (e) 2.19 x 10^-1, (f) 4.44 x 10^2
+
+13.  (III) What, roughly, is the percent uncertainty in the volume of a spherical beach ball of radius r = 0.64 { 0.04 m?
+Ans: 19%
+
+31. (II) (a) How many seconds are there in 1.00 year? (b) How many nanoseconds are there in 1.00 year? (c) How many years are there in 1.00 second?
+Ans: (a) 3.15 x 10^7 s, (b) 3.15 x 10^16 ns, (c) 3.17 x 10^-8 years
+
+33. (II) The diameter of the planet Mercury is 4879 km. (a) What is the surface area of Mercury? (b) How many times larger is the surface area of the Earth?
+Ans: (a) 7.47 x 10^7 km^2, (b) 0.147 times
+
+55. (II) The speed v of an object is given by the equation v = At 3 - Bt, where t refers to time. (a) What are the dimensions of A and B? (b) What are the SI units for the constants A and B?
+Ans: (a) [A] = L/T^4, [B] = L/T^2, (b) A = m/s^4, B = m/s^2
+
+Ch 2---------------------------------------------------------------------------
+
+5. Compare the acceleration of a motorcycle that accelerates
+from 80 km>h to 90 km>h with the acceleration of a bicycle
+that accelerates from rest to 10 km>h in the same time.
+
+Ans: Same acceleration
+
+11. A baseball player hits a ball straight up into the air. It leaves
+the bat with a speed of 120 km>h. Ignoring air resistance,
+how fast would the ball be traveling when the catcher
+catches it (at the same height it left the bat)? Explain.
+
+120 km/h, because the ball comes back to the same height it started at. Since there is no air resistance, it has the same speed coming down as it had going up.
+
+13. You travel from point A to point B in a car moving at
+a constant speed of 70 km>h. Then you travel the same
+distance from point B to another point C, moving at a
+constant speed of 90 km>h. Is your average speed 80 km>h
+for the entire trip from A to C? Explain why or why not.
+
+No. The average speed is not 80 km/h because you spend more time traveling at 70 km/h than at 90 km/h. Average speed is total distance divided by total time, so it would be about 78.75 km/h.
+
+17 Discuss two conditions given in Section 297 for being able to
+use a constant acceleration of magnitude g = 9.8 m>s2. Give
+an example in which one of these conditions would not be met
+and would not even be a reasonable approximation of motion.
+[Hint: Carefully read Section 2 9 7, especially page 38.]
+
+The two conditions are that the object is near Earth’s surface and air resistance is negligible. A feather falling through air would not meet the second condition because air resistance significantly affects its motion.
+
+21.  A sprinter accelerates from rest to 9.00 m>s in 1.48 s.
+What is her acceleration in (a) m>s2; (b) km>h2?
+
+(a) 6.08 m/s^2, (b) 7.88×10^4 km/h^2
+
+19  bowling ball traveling with constant speed hits the
+pins at the end of a bowling lane 16.5 m long. The bowler
+hears the sound of the ball hitting the pins 2.75 s after the
+ball is released from his hands. What is the speed of the
+ball, assuming the speed of sound is 340 m>s?
+
+v=~6.11 m/s
+33 A car slows down from 26 m>s to rest in a distance of
+88 m. What was its acceleration, assumed constant?
+
+a=~-3.84 m/s^2
+41 A car traveling 85 km>h slows down at a constant 0.50 m>s2
+just by “letting up on the gas.” Calculate (a) the distance the car
+coasts before it stops, (b) the time it takes to stop, and (c) the
+distance it travels during the first and fifth seconds.
+(a) 557.5 m (b) 47.2 s (c) 1st sec: 23.36 m 5th sec: 21.36 m
+
+55 A ball player catches a ball 2.6 s after throwing it verti-
+cally upward. With what speed did he throw it, and what
+height did it reach?
+v=12.74 m/s h=8.28 m
+
+63 A stone is thrown vertically upward with a speed of
+15.5 m>s from the edge of a cliff 75.0 m high (Fig. 2947).
+(a) How much later
+does it reach the bottom
+of the cliff? (b) What is
+its speed just before
+hitting? (c) What total
+distance did it travel?
+
+(a) t=5.80 s (b) v=41.36 m/s (c) d=98.02 m
+
+ch3 Problems pg 78---------------------------------------------------------------------------
+
+3. (I) If Vx = 9.40 units and Vy = -6.80 units, determine
+the magnitude and direction of  ⃗v
+Ans: |v| = sqrt(9.40^2 + (-6.80)^2) = 11.6 units, θ = arctan(-6.80/9.40) = -35.9°
+
+7. (II) Figure 3939 shows two vectors, A5 and B5, whose magni-
+tudes are A = 6.8 units and B = 5.5 units. Determine
+C5 if (a) C5 = A5 + B5, (b) C5 = A5 - B5, (c) C5 = B5 - A5 .
+Give the magnitude and direction for each.
+Ans: (a) C_vec = A_vec + B_vec = 12.3 units, θ = 0°
+(b) C_vec = A_vec - B_vec = 1.3 units, θ = 0°
+(c) C_vec = B_vec - A_vec = 1.3 units, θ = 180°
+
+11. (II) (a) Given the vectors A5 and B5 shown in Fig. 3 9 41,
+determine B5 - A5 . (b) Determine A5 - B5 without using your
+answer in (a). (c) Compare your results and see if they are
+opposite.
+Ans: (a) 21.3 units at 168.3°
+(b) 21.3 units at -11.7°
+(c) same magnitude, directions opposite by 180°, confirms A_vec - B_vec = -(B_vec - A_vec)
+
+13. (II) For the vectors shown in Fig. 3 9 41, determine
+(a) B5 - 3A5 , (b) 2A5 - 3B5 + 2C5, and (c) C5 - A5 - B5.
+Ans: (a) B_vec - 3 A_vec = ~101.3 units at 200.3°
+(b) 2 A_vec - 3 B_vec + 2 C_vec = ~98.1 units at -74.9°
+(c) C_vec - A_vec - B_vec = ~91.8 units at 234.5°
+
+19. (I) The position of a particular particle as a function
+of time is given by r5 = (9.60 t iN + 6.45 jN - 1.50 t 2 kN ) m.
+Determine the particle’s velocity and acceleration as a
+function of time.
+Ans: v(t) = (9.60 i - 3.00 t k) m/s, a(t) = -3.00 k m/s^2
+
+27. (II) A particle’s position as a function of time t is given by
+r5 = (5.0 t + 6.0 t 2) m iN + (7.0 - 3.0 t 3) m jN. At t = 5.0 s,
+find the magnitude and direction of the particle’s displace-
+ment vector ∆r5 relative to the point r50 = (2.0 iN + 7.0 jN) m.
+Ans: Δr_vec = (175 i - 368 j) - (2.0 i + 7.0 j) = (173 i - 375 j) m, |Δr| = sqrt(173^2 + 375^2) = ~413 m, θ = arctan(-375/173) = ~-65.2°
+
+35. (II) A ball thrown horizontally at 10.8 m>s from the roof of
+a building lands 21.0 m from the base of the building. How
+high is the building?
+Ans: t = 21.0/10.8 = 1.944 s, h = (1/2)(9.80)(1.944)^2 = ~18.5 m
+
+41. II) The maximum range of a projectile is found to be 95 m.
+If the projectile strikes the ground a distance of 68 m away,
+what was the angle of launch?
+Ans: sin(2θ) = 68/95 = 0.7158, 2θ = arcsin(0.7158) = 45.7°, θ = ~22.9° (or ~67.1°)
+
+practice vector algebra
+
+ch3 Questions pg 76 extra ---------------------------------------------------------------------------
+3. Give several examples of an object's motion in which a
+great distance is traveled but the displacement is zero.
+Ans: Any trip ending where it started. E.g. walking to the store and back home, a ball thrown up and caught in hand, swimming to the end of a pool and back
+
+7. Two vectors have lengths V1 = 4.5 km and V2 = 5.0 km.
+What are the maximum and minimum magnitudes of their
+vector sum?
+Ans: Max = V1 + V2 = 9.5 km. Min = |V1 - V2| = 0.5 km.
+
+11. How could you determine the speed a slingshot imparts to
+a rock, using only a meter stick, a rock, and the slingshot?
+Ans: Shoot it straight up w/ the slingshot, measure max height h w/ the meter stick, v = sqrt(2gh).
+
+13. Where in Fig. 3 9 22 is (a)  ⃗v = 0, (b) vy = 0, (c) vx = 0?
+Ans: (a) ⃗v = 0 nowhere, speed never zero. (b) vy = 0 at the highest point. (c) vx = 0 nowhere, horizontal speed stays constant.
+
+19. A person sitting in an enclosed train car, moving at constant
+velocity, throws a ball straight up into the air in her reference
+frame. (a) Where does the ball land? What is your answer
+if the car (b) accelerates, (c) decelerates, (d) rounds a curve,
+(e) moves with constant velocity but is open to the air?
+Ans: (a) Lands back in her hand. (b) lands behind her. (c) lands in front. (d) lands off to the side. (e) lands back in her hand
+
+ch2 real Problems 5, 11, 13, 17-----------------------------------------------------------------------------
+missing 5 11 13
+17. (II) In Fig. 2940, (a) during what time intervals, if any, is the
+velocity constant? (b) At what time is the velocity greatest? (c) At
+what time, if any, is the velocity zero? (d) Does the object move
+in one direction or in both directions during the time shown?
+
+practice vector components---------------------------------------------------------------------------
+1. Vector A has a magnitude of 15 units and points in the negative x-direction. Find x and y components.
+
+2. Vector A has a magnitude of 10.00 units and makes an angle of 30.0° with the negative x-axis to the counterclockwise direction. Vector  B also has a magnitude of 10.00 units and is directed along the negative y-axis. Using method of components find , (a) the magnetic of the  vector sum  C=A -2B (b) dirction for the C=A -2B
+
+3. The components of vector A  are given as follows: Ax = -4   Ay = 5
+ What is the angle between vector A  and positive direction of x – axis?

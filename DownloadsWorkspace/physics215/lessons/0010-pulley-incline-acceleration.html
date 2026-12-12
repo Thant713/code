@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulley And Incline Acceleration</title>
+  <link rel="stylesheet" href="../assets/physics-lesson.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main>
+  <h1>Pulley And Incline Acceleration</h1>
+  <section class="card">
+    <h2>Problem</h2>
+    <p>2. A ball of mass m1 and a block of mass m2 are attached by a lightweight cord that passes over a frictionless pulley of negligible mass as in Figure 2. The block lies on a frictionless incline of angle u. Find the magnitude of the acceleration of the two objects and the tension in the cord.</p>
+  </section>
+  <section class="card">
+    <h2>Given Variables</h2>
+    <p>Ball mass \(m1\), block mass \(m2\), incline angle \(u\), frictionless pulley, frictionless incline, lightweight cord</p>
+  </section>
+  <section class="card">
+    <h2>FORMULAS USED</h2>
+    <p>Newton's 2nd Law: \(\Sigma F = ma\)</p>
+    <p>Weight: \(W = mg\)</p>
+    <p>Incline weight component: \(W_{parallel} = mg\sin u\)</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>Visual</h2>
+      <svg viewBox="0 0 390 250" role="img" aria-label="Mass m2 on a frictionless incline connected over a pulley to hanging mass m1">
+        <defs><marker id="arrow" markerWidth="3" markerHeight="3" refX="2.7" refY="1.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L3,1.5 L0,3 Z" fill="#1b4d89"/></marker></defs>
+        <polygon points="45,210 245,210 245,95" fill="#eee6d7" stroke="#8b8173" stroke-width="1.2"/>
+        <line x1="45" y1="210" x2="245" y2="95" stroke="#8b8173" stroke-width="1.6"/>
+        <circle cx="262" cy="86" r="15" fill="none" stroke="#333" stroke-width="1.4"/>
+        <line x1="143" y1="154" x2="262" y2="86" stroke="#333" stroke-width="1.1"/>
+        <line x1="277" y1="86" x2="277" y2="165" stroke="#333" stroke-width="1.1"/>
+        <rect x="126" y="138" width="44" height="28" rx="4" fill="#d9ecff" stroke="#1b4d89" stroke-width="1" transform="rotate(-29.9 148 152)"/>
+        <circle cx="277" cy="184" r="18" fill="#f0c94a" stroke="#8b8173" stroke-width="1"/>
+        <line x1="147" y1="152" x2="188" y2="128" stroke="#1b4d89" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="277" y1="166" x2="277" y2="126" stroke="#1b4d89" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="147" y1="152" x2="108" y2="175" stroke="#7a2e2e" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="277" y1="184" x2="277" y2="224" stroke="#7a2e2e" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M83 210 A42 42 0 0 0 78 191" fill="none" stroke="#555" stroke-width="0.8"/>
+        <text x="91" y="203" font-size="12">u</text>
+        <text x="132" y="133" font-size="12">m2</text>
+        <text x="269" y="189" font-size="12">m1</text>
+        <text x="190" y="123" font-size="12">T</text>
+        <text x="284" y="134" font-size="12">T</text>
+        <text x="76" y="181" font-size="12">m2 g sin u</text>
+        <text x="286" y="222" font-size="12">m1 g</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h2>Ans</h2>
+      <p>\(|a| = \left|g(m1 - m2\sin u) / (m1 + m2)\right|\)</p>
+      <p>\(T = m1m2g(1 + \sin u) / (m1 + m2)\)</p>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Steps</h2>
+    <p>Choose positive direction: \(m1\) downward and \(m2\) up the incline.</p>
+    <p>For \(m1\):</p>
+    <p>\(\Sigma F = ma\)</p>
+    <p>\(m1g - T = m1a\)</p>
+    <p>For \(m2\):</p>
+    <p>\(\Sigma F = ma\)</p>
+    <p>\(T - m2g\sin u = m2a\)</p>
+    <p>Add the two equations:</p>
+    <p>\((m1g - T) + (T - m2g\sin u) = m1a + m2a\)</p>
+    <p>\(m1g - m2g\sin u = (m1 + m2)a\)</p>
+    <p>\(g(m1 - m2\sin u) = (m1 + m2)a\)</p>
+    <p>\(a = g(m1 - m2\sin u) / (m1 + m2)\)</p>
+    <p>The question asks magnitude:</p>
+    <p>\(|a| = |g(m1 - m2\sin u) / (m1 + m2)|\)</p>
+    <p>Use \(m1g - T = m1a\) to solve tension:</p>
+    <p>\(T = m1g - m1a\)</p>
+    <p>\(T = m1g - m1[g(m1 - m2\sin u) / (m1 + m2)]\)</p>
+    <p>\(T = [m1g(m1 + m2) - m1g(m1 - m2\sin u)] / (m1 + m2)\)</p>
+    <p>\(T = [m1gm2 + m1gm2\sin u] / (m1 + m2)\)</p>
+    <p>\(T = m1m2g(1 + \sin u) / (m1 + m2)\)</p>
+  </section>
+</main>
+</body>
+</html>

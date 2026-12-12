@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Square Root Integral With a Variable Bound</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <script>
+      window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+      .math-steps { background: #fff; border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 1rem 0; overflow-x: auto; }
+      .math-steps p { margin: 1rem 0; }
+      .comment { color: var(--muted); font-size: .92rem; border-left: 3px solid var(--faint); padding-left: .8rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap wide">
+      <h1>Square Root Integral With a Variable Bound</h1>
+      <p class="sub">MAT 302 &middot; problem 2 &middot; substitution</p>
+
+      <h2>Problem</h2>
+      <p>2. integral 1 x for sqrt 2x+1 dx</p>
+      <p>\[\int_x^1\sqrt{2t+1}\,dt\]</p>
+      <p class="flag"><strong>Answer-key conflict.</strong> At \(x=1\), the integral has equal bounds, so it equals 0. The supplied answer \(\frac{(2x-1)^{5/2}}{10}+\frac{(2x+1)^{3/2}}{6}\) equals \(\frac{1}{10}+\frac{\sqrt{3}}{2}\) at \(x=1\), not 0. Check the original problem and answer-key entry.</p>
+
+      <h2>Given</h2>
+      <div class="math-steps">
+        <p>\[\text{lower bound}=x,\qquad \text{upper bound}=1\]</p>
+        <p>\[\text{integrand}=\sqrt{2t+1}\]</p>
+        <p>The \(t\) inside the integral is a dummy variable. The \(x\) in the lower bound stays fixed while integrating.</p>
+      </div>
+
+      <h2>FORMULAS USED</h2>
+      <div class="math-steps">
+        <p>\[u=2t+1,\qquad du=2\,dt\]</p>
+        <p>\[\sqrt{u}=u^{1/2}\]</p>
+        <p>\[\int u^n\,du=\frac{u^{n+1}}{n+1}+C\]</p>
+        <p>\[\int_a^b f(t)\,dt=F(b)-F(a)\]</p>
+      </div>
+
+      <h2>Steps</h2>
+      <div class="math-steps">
+        <p class="comment">Choose u as the expression inside the square root.</p>
+        <p>\[u=2t+1\]</p>
+        <p>\[du=2\,dt,\qquad dt=\frac{du}{2}\]</p>
+
+        <p class="comment">Apply the substitution to both bounds.</p>
+        <p>\[t=x\quad\Rightarrow\quad u=2x+1\]</p>
+        <p>\[t=1\quad\Rightarrow\quad u=2(1)+1=3\]</p>
+        <p>\[\int_x^1\sqrt{2t+1}\,dt=\frac12\int_{2x+1}^3\sqrt{u}\,du\]</p>
+
+        <p class="comment">Rewrite the radical, then show the full power-rule step.</p>
+        <p>\[\sqrt{u}=u^{1/2}\]</p>
+        <p>\[\frac12\int_{2x+1}^3u^{1/2}\,du\]</p>
+        <p>\[\left.\frac12\frac{u^{(1/2)+1}}{(1/2)+1}\right|_{2x+1}^3\]</p>
+        <p>\[\left.\frac12\frac{u^{3/2}}{3/2}\right|_{2x+1}^3\]</p>
+        <p>\[\left.\frac{u^{3/2}}{3}\right|_{2x+1}^3\]</p>
+
+        <p class="comment">Write the antiderivative in t, then substitute each original bound.</p>
+        <p>\[F(t)=\frac{(2t+1)^{3/2}}{3}\]</p>
+        <p>\[F(1)=\frac{(2(1)+1)^{3/2}}{3}\]</p>
+        <p>\[F(1)=\frac{3^{3/2}}{3}=\sqrt{3}\]</p>
+        <p>\[F(x)=\frac{(2x+1)^{3/2}}{3}\]</p>
+        <p>\[F(1)-F(x)=\sqrt{3}-\frac{(2x+1)^{3/2}}{3}\]</p>
+        <p>\[x=1:\quad F(1)-F(1)=0\]</p>
+      </div>
+
+      <h2>Ans</h2>
+      <p>\[\sqrt{3}-\frac{(2x+1)^{3/2}}{3}\]</p>
+
+      <p class="foot">
+        <a href="0013-u-sub-problem-9.html">Substitution lesson</a> &middot;
+        <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Vol 1, &sect;5.3</a>.
+        Ask followups if changing the bounds is unclear.
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ski Jumper Landing On An Incline</title>
+  <link rel="stylesheet" href="../assets/physics-lesson.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<main>
+  <h1>Ski Jumper Landing On An Incline</h1>
+  <section class="card">
+    <h2>Problem</h2>
+    <p>Ski jumper leaves track moving horizontally at 25.0 m/s. Landing incline slope 35.0°. Where does she land on incline? Given: d = 109 m, x = 89.3 m, y = -62.5 m.</p>
+  </section>
+  <section class="card">
+    <h2>Given Variables</h2>
+    <p>\(v_i = 25.0\,m/s\), \(\phi = 35.0^\circ\), \(v_{xi} = 25.0\,m/s\), \(v_{yi} = 0\,m/s\), \(g = -9.8\,m/s^2\)</p>
+  </section>
+  <section class="card">
+    <h2>FORMULAS USED</h2>
+    <p>Projectile Motion, Position: \(r_f = r_i + v_i t + (1/2)gt^2\)</p>
+    <p>Incline relation: \(r_y = -r_x \tan \phi\)</p>
+    <p>Vector Components, Length: \(d = \sqrt{r_x^2 + r_y^2}\)</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>Visual</h2>
+      <svg viewBox="0 0 400 250" role="img" aria-label="Ski jumper launches horizontally from O and lands on a 35 degree incline">
+        <defs><marker id="arrow" markerWidth="3" markerHeight="3" refX="2.7" refY="1.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L3,1.5 L0,3 Z" fill="#1b4d89"/></marker></defs>
+        <polygon points="55,55 315,237 55,237" fill="#d9ecff" opacity="0.75"/>
+        <line x1="55" y1="55" x2="315" y2="237" stroke="#8b8173" stroke-width="1.5"/>
+        <line x1="55" y1="55" x2="55" y2="225" stroke="#333" stroke-width="1" marker-end="url(#arrow)"/>
+        <line x1="55" y1="225" x2="330" y2="225" stroke="#333" stroke-width="1" marker-end="url(#arrow)"/>
+        <path d="M55 55 C120 58, 215 112, 284 215" fill="none" stroke="#1b4d89" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <line x1="55" y1="55" x2="103" y2="55" stroke="#c83737" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <path d="M78 55 A23 23 0 0 1 74 68" fill="none" stroke="#333" stroke-width="0.9"/>
+        <line x1="55" y1="55" x2="284" y2="55" stroke="#2f6f44" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="284" y1="55" x2="284" y2="215" stroke="#7a2e2e" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="284" cy="215" r="3" fill="#111"/>
+        <text x="43" y="48" font-size="12">O</text>
+        <text x="108" y="50" font-size="12">25.0 m/s</text>
+        <text x="82" y="75" font-size="12">φ = 35.0°</text>
+        <text x="178" y="221" font-size="12">x = 89.3 m</text>
+        <text x="289" y="136" font-size="12">y = -62.5 m</text>
+        <text x="164" y="158" font-size="12">d = 109 m</text>
+        <text x="340" y="229" font-size="12">x</text>
+        <text x="42" y="231" font-size="12">y</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h2>Ans</h2>
+      <p>\(d = 109\,m\)</p>
+      <p>\(r_x = 89.3\,m\)</p>
+      <p>\(r_y = -62.5\,m\)</p>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Steps</h2>
+    <p>Horizontal part of \(r_f = r_i + v_i t + (1/2)gt^2\):</p>
+    <p>\(r_x = v_{xi}t\)</p>
+    <p>\(r_x = 25.0t\)</p>
+    <p>Vertical part of \(r_f = r_i + v_i t + (1/2)gt^2\):</p>
+    <p>\(r_y = v_{yi}t + (1/2)gt^2\)</p>
+    <p>\(r_y = 0t + (1/2)(-9.8)t^2\)</p>
+    <p>\(r_y = -4.9t^2\)</p>
+    <p>Incline relation:</p>
+    <p>\(r_y = -r_x \tan \phi\)</p>
+    <p>\(-4.9t^2 = -(25.0t)\tan 35.0^\circ\)</p>
+    <p>\(4.9t = 25.0\tan 35.0^\circ\)</p>
+    <p>\(t = (25.0\tan 35.0^\circ) / 4.9\)</p>
+    <p>\(= 3.5724877680\,s\)</p>
+    <p>\(r_x = 25.0t\)</p>
+    <p>\(= 25.0(3.5724877680)\)</p>
+    <p>\(= 89.3121942008\,m\)</p>
+    <p>\(r_y = -4.9t^2\)</p>
+    <p>\(= -4.9(3.5724877680)^2\)</p>
+    <p>\(= -62.5361819664\,m\)</p>
+    <p>\(d = \sqrt{r_x^2 + r_y^2}\)</p>
+    <p>\(= \sqrt{89.3121942008^2 + (-62.5361819664)^2}\)</p>
+    <p>\(= 109.0275323777\,m\)</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #f7f4ee; color: #1d1b16; }
+main { max-width: 920px; margin: 0 auto; padding: 32px 18px 56px; }
+.card { background: white; border: 1px solid #ded6c8; border-radius: 18px; padding: 22px; margin: 18px 0; box-shadow: 0 8px 30px #00000012; }
+h1, h2 { line-height: 1.1; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.eq { font-family: ui-monospace, monospace; white-space: pre-wrap; }
+svg { width: 100%; height: auto; background: #fbfaf7; border-radius: 14px; border: 1px solid #e5dccf; }
+input { width: 100%; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
