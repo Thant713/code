@@ -1,23 +1,18 @@
-# Zed Configuration
+# Zed configuration
 
-Backup of this machine's Zed setup. Live config lives at `~/.config/zed/`.
+Sanitized snapshot of the Ubuntu setup in `~/.config/zed/`. Credentials are deliberately excluded.
 
-## Files
+## Windows 11
 
-- `settings.json` — editor settings
-- `keymap.json` — keybindings
-- `sql-formatter.json` — SQL formatter options (referenced from settings)
-- `extensions.md` — installed extensions manifest
+1. Install [Zed for Windows](https://zed.dev/download), then close it. Clone/download this repository.
+2. In PowerShell, run `& ".\Zconfigs\zedJson\setup-windows.ps1"` from the repository root. The script writes `settings.json`, `keymap.json`, and `sql-formatter.json` into `%APPDATA%\Zed` (`$env:APPDATA\Zed`). It refuses to overwrite existing files. If PowerShell blocks scripts, copy the three files there manually, then apply the path and keymap changes described below.
+3. Install the extensions in [extensions.md](extensions.md) from Zed's Extensions gallery (`Ctrl+Shift+X`). Install [Ruff](https://docs.astral.sh/ruff/installation/) and `sql-formatter` (`npm install -g sql-formatter`). Make sure `ruff` and `sql-formatter` are available on PATH when launching Zed.
+4. Supply your own GitHub and Context7 credentials in Zed settings for the corresponding context servers. Never commit tokens. Sign in to any agent providers and install their required tools as needed. The saved model names may not be available on your Windows installation, change them if necessary.
 
-## How to restore
+The script replaces the Ubuntu-only Ruff executable path with `ruff`, changes the SQL configuration path to your Windows profile, updates the formatter buffer-path placeholder, and maps `cmd-` shortcuts to `secondary-` (Ctrl on Windows). Existing `ctrl-1/2/3` pane bindings remain unchanged.
 
-Copy the files into `~/.config/zed/`:
+For manual setup, copy the three JSON files into `%APPDATA%\Zed`, make the same substitutions, then open Zed. `sql-formatter.json` preserves the SQLite keyword casing preferences. The original Linux files remain a record of the Ubuntu setup.
 
-```bash
-cp keymap.json settings.json sql-formatter.json ~/.config/zed/
-```
+## Ubuntu
 
-**Not committed by design:**
-
-- `context_servers` in `settings.json` — requires your `github_personal_access_token` and `context7_api_key`. Set those up in Zed's Settings UI (`zed: Open Settings`) after restoring.
-- Ruffle Python formatter path is absolute (Zed's bundled ruff is not on PATH). On a new machine, update the `command` path in `settings.json`'s `languages.Python` block to match Zed's installed ruff location.
+Live config: `~/.config/zed/`. The Ruff path in this snapshot is version-specific and may need updating after Zed updates it. Credentials in the live file are not included here.

@@ -1,11 +1,30 @@
 {
+  "context_servers": {
+    "mcp-server-github": {
+      "enabled": true,
+      "remote": false,
+    },
+    "mcp-server-context7": {
+      "enabled": true,
+      "remote": false,
+    },
+  },
   "agent": {
+    "auto_compact": {
+      "threshold": "90%"
+    },
+    "single_file_review": true,
     "dock": "right",
     "favorite_models": [],
     "model_parameters": [],
   },
   "cli_default_open_behavior": "new_window",
   "edit_predictions": {
+    "open_ai_compatible_api": {
+      "model": "",
+      "api_url": ""
+    },
+    "allow_data_collection": "no",
     "provider": "ollama",
     "mode": "eager",
   },
@@ -22,6 +41,8 @@
   "agent_servers": {
     "opencode": {
       "default_config_options": {
+        "effort": "medium",
+        "model": "openai/gpt-6-sol",
         "mode": "build",
       },
       "type": "registry",
@@ -31,6 +52,11 @@
       "type": "registry",
     },
     "codex-acp": {
+      "default_config_options": {
+        "reasoning_effort": "max",
+        "model": "gpt-6-luna",
+        "mode": "agent"
+      },
       "type": "registry",
     },
   },
@@ -141,7 +167,7 @@
     "Python": {
       "formatter": {
         "external": {
-          "command": "/home/t/.local/share/zed/languages/ruff/ruff-0.16.9/ruff-x86_64-unknown-linux-gnu/ruff",
+          "command": "/home/t/.local/share/zed/languages/ruff/ruff-0.16.4/ruff-x86_64-unknown-linux-gnu/ruff",
           "arguments": ["format", "--stdin-filename", "$BUFFER_PATH", "-"],
         },
       },
