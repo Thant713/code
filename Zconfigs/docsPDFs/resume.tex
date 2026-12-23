@@ -40,23 +40,21 @@
 \pdfgentounicode=1
 
 \newcommand{\resumeItem}[1]{
-  \item{
-    {#1 \vspace{-2pt}}
-  }
+  \item{#1}
 }
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
-      \textit{#3} & \textit{#4} \\
+      \textit{#3} & #4 \\
     \end{tabular*}\vspace{-7pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
     \item
     \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{#1} & \textit{#2} \\
+      \textit{#1} & #2 \\
     \end{tabular*}\vspace{-7pt}
 }
 
@@ -73,47 +71,25 @@
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[noitemsep]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \begin{document}
 
 \begin{center}
-    {\fontsize{16}{20}\selectfont\bfseries Thant Naing Aung} \\ \vspace{1pt}
+    {\fontsize{16}{20}\selectfont\bfseries Tommy Thant Naing Aung Shein} \\ \vspace{1pt}
     Jersey City, NJ / New York, NY \textbar{} \href{mailto:tommyshein713@gmail.com}{\underline{tommyshein713@gmail.com}} \textbar{} (929) 248-9535 \textbar{}
     \href{https://github.com/Thant713}{\underline{github.com/Thant713}}
 \end{center}
-
-\section{Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \item{
-     \textbf{Languages}{: Go, Python, C++, SQL, HTML/CSS} \\
-     \textbf{Technologies}{: REST APIs, HTTP} \\
-     \textbf{Developer Tools}{: Git, GitHub, Linux, Command Line}
-    }
- \end{itemize}
-
-\section{Projects}
-  \resumeSubHeadingListStart
-\resumeProjectHeading
-  {\textbf{Necklace-to-Bond} \textbar{} \href{https://github.com/Thant713/necklace-to-bond}{\underline{github.com/Thant713/necklace-to-bond}}}{2026}
-  \resumeSubSubheading{\emph{Go, REST API, JSON}}{}
-      \resumeItemListStart
-\resumeItem{Built a Go CLI tool that calculates Grand Exchange crafting profit using live OSRS market prices}
-\resumeItem{Fetches live prices for all items in a single request from the OSRS Wiki real-time API}
-\resumeItem{Computes ingredient costs and profit per necklace after the 2\% Grand Exchange tax, capped at 5M GP}
-\resumeItem{Outputs results as a formatted terminal table for quick readability}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
 
 \section{Education}
   \resumeSubHeadingListStart
     \resumeSubheading
       {Borough of Manhattan Community College}{New York, NY}
-      {Associate of Science in Computer Science. GPA: 3.5.}{Dec 2027}
+      {Computer Network Technology (A.A.S.)}{Ongoing - Dec 2027}
     \resumeSubheading
       {Touro University}{Moscow, Russia}
-      {Bachelor of Science in Management}{Sep 2021}
+      {Management (B.Sc.)}{Sep 2021}
   \resumeSubHeadingListEnd
 
 \section{Work History}
@@ -123,18 +99,56 @@
   {Coordinator (Building C)}{Nov 2023 - Feb 2024}
   {S.D.E.C International School}{Yangon, Myanmar}
       \resumeItemListStart
-\resumeItem{Collected and organized feedback from students, teachers, and parents using Google Forms and Excel}
-\resumeItem{Assisted with administrative and organizational tasks across building operations}
+\resumeItem{Coordinated with IT staff on teacher-reported network issues, sharing on-site details and following up with teachers}
+\resumeItem{Communicated with teachers and parents to understand concerns, clarify requests, and provide updates}
       \resumeItemListEnd
 
 \resumeSubheading
   {Office Assistant}{Apr 2023 - Oct 2023}
   {Capital Diamond Star Group of Companies}{Yangon, Myanmar}
       \resumeItemListStart
-\resumeItem{Used Excel to manage administrative and data-related tasks}
-\resumeItem{Maintained documentation and assisted with general office workflows}
+\resumeItem{Organized administrative data in Excel to support daily office work}
+\resumeItem{Maintained office documentation and supported routine requests}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
+
+\section{Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \item{
+     \textbf{IT Skills}{: Active Directory, Group Policy, Windows Server 2025, Windows 11, DNS, VirtualBox, Git, GitHub, Linux, Command Line} \\
+     \textbf{Additional Skills}{: Go, Python, C++, SQL, HTML/CSS, REST APIs, HTTP}
+    }
+ \end{itemize}
+
+\section{Projects}
+  \resumeSubHeadingListStart
+\resumeProjectHeading
+  {\textbf{AD Home Lab}}{Ongoing}
+  \resumeSubSubheading{VirtualBox, Windows Server 2025, Windows 11, Active Directory, Group Policy}{}
+      \resumeItemListStart
+\resumeItem{Set up Windows Server 2025 and Windows 11 VMs in VirtualBox and joined the client to an Active Directory domain}
+\resumeItem{Configured client DNS and created organizational units, user accounts, and security groups in Active Directory}
+\resumeItem{Added users to groups, moved the client into an OU, and reset a user password}
+\resumeItem{Created and linked a logon banner Group Policy, then updated policy and verified the banner on the client}
+      \resumeItemListEnd
+\resumeProjectHeading
+  {\textbf{Necklace-to-Bond} \textbar{} \href{https://github.com/Thant713/necklace-to-bond}{\underline{github.com/Thant713/necklace-to-bond}}}{2026}
+  \resumeSubSubheading{Go, REST API, JSON}{}
+      \resumeItemListStart
+\resumeItem{Built a Go CLI tool that calculates Grand Exchange crafting profit using live OSRS market prices}
+\resumeItem{Fetches live prices for all items in a single request from the OSRS Wiki real-time API}
+\resumeItem{Computes ingredient costs and profit per necklace after the 2\% Grand Exchange tax, capped at 5M GP}
+\resumeItem{Outputs results as a formatted terminal table for quick readability}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Certifications}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \item{
+     \textbf{IT Certifications}{: Studying for CompTIA Network+ and Security+} \\
+     \textbf{Additional Certifications}{: Certificate IV in TESOL (Teaching English to Speakers of Other Languages), 2024}
+    }
+ \end{itemize}
 
 \end{document}

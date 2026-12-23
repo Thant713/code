@@ -54,6 +54,9 @@ docs/agents/
 # Share repository-level agent instructions and notes across machines.
 !/AGENTS.md
 !/NOTES.md
+!/docs/agents/
+!/docs/agents/issue-tracker.md
+!/docs/agents/domain.md
 
 # Track the portable teaching workspace, including globally ignored lesson files.
 !/DownloadsWorkspace/
