@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Absolute Value Integral</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <script>
+      window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+      .math-steps { background: #fff; border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 1rem 0; }
+      .math-steps p { margin: 1rem 0; }
+      .comment { color: var(--muted); font-size: .92rem; border-left: 3px solid var(--faint); padding-left: .8rem; }
+      table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+      td, th { border-bottom: 1px solid var(--rule); padding: .45rem; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap wide">
+      <h1>Absolute Value Integral</h1>
+      <p class="sub">MAT 302 &middot; problem 21 &middot; split before FTC</p>
+
+      <h2>Problem</h2>
+      <p>\[21.\ \int_{0}^{5}|2x - 5|\,dx\]</p>
+
+      <h2>Given</h2>
+      <div class="math-steps">
+        <p>\[a = 0,\quad b = 5\]</p>
+        <p>\[f(x) = |2x - 5|\]</p>
+      </div>
+
+      <h2>FORMULAS USED</h2>
+      <div class="math-steps">
+        <p>\[|A| = -A \quad \text{when } A < 0\]</p>
+        <p>\[|A| = A \quad \text{when } A \ge 0\]</p>
+        <p>\[\int x^n\,dx = \frac{x^{n+1}}{n+1}\]</p>
+        <p>\[\int_a^b f(x)\,dx = F(b) - F(a)\]</p>
+      </div>
+
+      <h2>Steps</h2>
+      <div class="math-steps">
+        <p class="comment">The inside is the expression between the absolute value bars.</p>
+        <p>\[|2x - 5|\]</p>
+        <p>\[\text{inside} = 2x - 5\]</p>
+
+        <p class="comment">Find where the inside switches sign.</p>
+        <p>\[2x - 5 = 0\]</p>
+        <p>\[2x = 5\]</p>
+        <p>\[x = \frac{5}{2}\]</p>
+
+        <p class="comment">Test one value before 5/2.</p>
+        <p>\[x = 0\]</p>
+        <p>\[2(0) - 5 = -5\]</p>
+        <p>\[|2x - 5| = -(2x - 5) = -2x + 5 \quad \text{on } [0,5/2]\]</p>
+
+        <p class="comment">Test one value after 5/2.</p>
+        <p>\[x = 5\]</p>
+        <p>\[2(5) - 5 = 5\]</p>
+        <p>\[|2x - 5| = 2x - 5 \quad \text{on } [5/2,5]\]</p>
+
+        <p class="comment">Split the integral at the switch point.</p>
+        <p>\[\int_0^5 |2x - 5|\,dx = \int_0^{5/2}(-2x + 5)\,dx + \int_{5/2}^{5}(2x - 5)\,dx\]</p>
+
+        <p class="comment">First integral.</p>
+        <p>\[\int_0^{5/2}(-2x + 5)\,dx\]</p>
+        <p>\[-2x \to -2\frac{x^{1+1}}{1+1}\]</p>
+        <p>\[-2\frac{x^2}{2} = -x^2\]</p>
+        <p>\[5 \to 5x\]</p>
+        <p>\[F_1(x) = -x^2 + 5x\]</p>
+        <p>\[F_1(5/2) = -(5/2)^2 + 5(5/2)\]</p>
+        <p>\[F_1(5/2) = -25/4 + 25/2\]</p>
+        <p>\[F_1(5/2) = -25/4 + 50/4\]</p>
+        <p>\[F_1(5/2) = 25/4\]</p>
+        <p>\[F_1(0) = -(0)^2 + 5(0) = 0\]</p>
+        <p>\[F_1(5/2) - F_1(0) = 25/4 - 0 = 25/4\]</p>
+
+        <p class="comment">Second integral.</p>
+        <p>\[\int_{5/2}^{5}(2x - 5)\,dx\]</p>
+        <p>\[2x \to 2\frac{x^{1+1}}{1+1}\]</p>
+        <p>\[2\frac{x^2}{2} = x^2\]</p>
+        <p>\[-5 \to -5x\]</p>
+        <p>\[F_2(x) = x^2 - 5x\]</p>
+        <p>\[F_2(5) = (5)^2 - 5(5)\]</p>
+        <p>\[F_2(5) = 25 - 25 = 0\]</p>
+        <p>\[F_2(5/2) = (5/2)^2 - 5(5/2)\]</p>
+        <p>\[F_2(5/2) = 25/4 - 25/2\]</p>
+        <p>\[F_2(5/2) = 25/4 - 50/4\]</p>
+        <p>\[F_2(5/2) = -25/4\]</p>
+        <p>\[F_2(5) - F_2(5/2) = 0 - (-25/4) = 25/4\]</p>
+
+        <p class="comment">Add both pieces.</p>
+        <p>\[25/4 + 25/4 = 50/4\]</p>
+        <p>\[50/4 = 25/2\]</p>
+      </div>
+
+      <h2>Ans</h2>
+      <p>\[\frac{25}{2}\]</p>
+
+      <p class="foot">Primary source: OpenStax Calculus Vol 1, §5.2 Definite Integrals and §5.3 Fundamental Theorem of Calculus. Ask followups if the split point or sign flip is unclear.</p>
+    </div>
+  </body>
+</html>

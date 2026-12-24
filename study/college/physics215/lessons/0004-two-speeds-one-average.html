@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>60.0 then d at v&#8322; &middot; exam1 Q2</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <div class="wrap wide">
+      <h1>60.0 mi/h for d, then d at v&#8322;</h1>
+      <p class="sub">PHYS 215 &middot; exam1 Q2 &middot; lesson 4</p>
+
+      <h2>(a) Second speed</h2>
+      <figure>
+        <svg
+          id="fig1"
+          viewBox="0 0 700 430"
+          role="img"
+          aria-label="Velocity time graph with two bars of equal area, first at 60 miles per hour, second at unknown speed"
+        ></svg>
+        <figcaption>area = d each, heights 60.0 and v&#8322;</figcaption>
+      </figure>
+      <div class="eq">
+        t&#8321; = d/v&#8321; = d/60.0<br />
+        t&#8322; = d/v&#8322;<br />
+        v<sub>avg</sub> = &Delta;x/&Delta;t = 2d/(t&#8321;+t&#8322;) = 30.0<br />
+        30.0 = 2d/(d/60.0 + d/v&#8322;)<br />
+        30.0(d/60.0 + d/v&#8322;) = 2d<br />
+        30.0d/60.0 + 30.0d/v&#8322; = 2d<br />
+        d/2.00 + 30.0d/v&#8322; = 2d<br />
+        30.0/v&#8322; = 2 - 1/2.00<br />
+        30.0/v&#8322; = 1.50<br />
+        v&#8322; = 30.0/1.50 = 20.0 mi/h
+      </div>
+
+      <h2>(a) Average velocity check</h2>
+      <figure>
+        <svg
+          id="fig2"
+          viewBox="0 0 700 430"
+          role="img"
+          aria-label="Velocity time graph with second bar solved at 20 miles per hour and a dashed average line at 30"
+        ></svg>
+        <figcaption>dashed = 30.0, the average of the two bars</figcaption>
+      </figure>
+      <div class="eq">
+        d = 60.0 mi<br />
+        t&#8321; = 60.0/60.0 = 1.00 h<br />
+        t&#8322; = 60.0/20.0 = 3.00 h<br />
+        &Delta;t = 1.00 + 3.00 = 4.00 h<br />
+        v<sub>avg</sub> = 2(60.0 mi)/4.00 h = 30.0 mi/h
+      </div>
+
+      <h2>(b) Average speed</h2>
+      <figure>
+        <svg
+          id="fig3"
+          viewBox="0 0 700 430"
+          role="img"
+          aria-label="Velocity time graph showing both bars above the axis so distance equals displacement"
+        ></svg>
+        <figcaption>same direction, so speed = velocity</figcaption>
+      </figure>
+      <div class="eq">
+        same direction<br />
+        distance = displacement = 2d<br />
+        v<sub>avg speed</sub> = total distance/&Delta;t = 2d/&Delta;t = 30.0
+        mi/h
+      </div>
+
+      <p class="foot">
+        Giancoli 4th ed, 2-4 to 2-6 &middot;
+        <a href="0003-slope-is-velocity.html">lesson 3</a> &middot;
+        <a href="../reference/components-cheatsheet.html">cheatsheet</a>
+      </p>
+    </div>
+
+    <script src="../assets/svgkit.js"></script>
+    <script src="../assets/vgraph.js"></script>
+    <script>
+      (function () {
+        var O = { tMin: 0, tMax: 4, tStep: 1, vMax: 70, vStep: 10 };
+        var RED = "#c0392b",
+          GRN = "#1e8449",
+          BLU = "#1f5fa8";
+
+        function map(svg) {
+          var m = VGraph.mapper(svg, { ox: 110, oy: 370, sv: 4.6, st: 140 });
+          VGraph.frame(svg, m, O);
+          return m;
+        }
+
+        /* fig 1: v2 unknown, both areas equal d */
+        var f1 = document.getElementById("fig1");
+        var m1 = map(f1);
+        VGraph.bar(f1, m1, 0, 1, 60.0, RED, "d", { opacity: 0.26 });
+        VGraph.bar(f1, m1, 1, 4, 20.0, GRN, "d", { opacity: 0.26 });
+        VGraph.level(f1, m1, 30.0, BLU, "v_avg = 30.0", { tMax: 4, labT: 3.7 });
+        VGraph.label(f1, m1, 0.5, 60.0, "60.0", { dy: -10, color: RED });
+        VGraph.label(f1, m1, 2.5, 20.0, "v2 = ?", { dy: -10, color: GRN });
+
+        /* fig 2: v2 solved, times written out */
+        var f2 = document.getElementById("fig2");
+        var m2 = map(f2);
+        VGraph.bar(f2, m2, 0, 1, 60.0, RED, "d = 60.0 mi", { opacity: 0.26 });
+        VGraph.bar(f2, m2, 1, 4, 20.0, GRN, "d = 60.0 mi", { opacity: 0.26 });
+        VGraph.level(f2, m2, 30.0, BLU, "v_avg = 30.0", { tMax: 4, labT: 3.7 });
+        VGraph.label(f2, m2, 0.5, 60.0, "60.0", { dy: -10, color: RED });
+        VGraph.label(f2, m2, 2.5, 20.0, "20.0", { dy: -10, color: GRN });
+        VGraph.label(f2, m2, 0.5, 0, "t1 = 1.00 h", { dy: 34, size: 12 });
+        VGraph.label(f2, m2, 2.5, 0, "t2 = 3.00 h", { dy: 34, size: 12 });
+
+        /* fig 3: both bars above the axis */
+        var f3 = document.getElementById("fig3");
+        var m3 = map(f3);
+        VGraph.bar(f3, m3, 0, 1, 60.0, RED, "60.0 mi", { opacity: 0.2 });
+        VGraph.bar(f3, m3, 1, 4, 20.0, GRN, "60.0 mi", { opacity: 0.2 });
+        VGraph.level(f3, m3, 30.0, BLU, "30.0 mi/h", { tMax: 4, labT: 3.6 });
+        VGraph.label(
+          f3,
+          m3,
+          2.5,
+          0,
+          "total distance 120 mi / total time 4.00 h",
+          {
+            dy: 34,
+            size: 12,
+            color: "#6b6b6b",
+          },
+        );
+      })();
+    </script>
+  </body>
+</html>

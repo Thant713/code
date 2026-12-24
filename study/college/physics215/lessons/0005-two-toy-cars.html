@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Two Toy Cars &middot; exam1 Q5</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <style>
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .card { border: 1px solid var(--rule); background: #fff; padding: .8rem 1rem; }
+      @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap wide">
+      <h1>Two Toy Cars</h1>
+      <p class="sub">PHYS 215 &middot; exam1 Q5 &middot; same velocity vs same position</p>
+
+      <h2>Problem</h2>
+      <p>At t = 0, one toy car is set rolling on a straight track with initial position 15.0 cm, initial velocity 23.50 cm/s, and constant acceleration 2.40 cm/s^2. At the same moment, another toy car is set rolling on an adjacent track with initial position 10.0 cm, initial velocity 15.50 cm/s, and constant acceleration zero. (a) At what time, if any, do the two cars have equal speeds? (b) What are their speeds at that time? (c) At what time(s), if any, do the cars pass each other? (d) What are their locations at that time? (e) Explain the difference between question (a) and question (c) as clearly as possible.</p>
+
+      <h2>Given</h2>
+      <div class="grid">
+        <div class="card eq">Car 1:<br />x_10 = 15.0 cm<br />v_10 = 23.50 cm/s<br />a_1 = +2.40 cm/s^2</div>
+        <div class="card eq">Car 2:<br />x_20 = 10.0 cm<br />v_20 = 15.50 cm/s<br />a_2 = 0 cm/s^2</div>
+      </div>
+      <p class="flag"><strong>Answer-key conflict.</strong> The supplied answers for (a)-(d) do not follow from these givens. Car 1 starts ahead and faster, then speeds up. Even changing the acceleration to -2.40 cm/s^2 would not reproduce the supplied answers.</p>
+
+      <h2>FORMULAS USED</h2>
+      <div class="eq">(a)(b) v_f = v_0 + at<br />(a) v_1 = v_2<br />(c)(d) x_f = x_0 + v_0t + (1 / 2)at^2<br />(c) x_1 = x_2</div>
+
+      <h2>Visual</h2>
+      <figure>
+        <svg id="fig1" viewBox="0 0 720 460" role="img" aria-label="Position time graph for two toy cars"></svg>
+        <figcaption>Car 1 stays ahead, and its position curve grows steeper. Neither positions nor speeds match after t = 0.</figcaption>
+      </figure>
+      <label for="time">Explore time after the cars start</label>
+      <input id="time" type="range" min="0" max="7.5" step="0.01" value="3.33" />
+      <div id="readout" class="eq"></div>
+
+      <h2>Steps</h2>
+      <h3>(a) Equal speeds</h3>
+      <div class="eq">v_1 = v_10 + a_1t<br />= 23.50 + (2.40)t<br />= 23.50 + 2.40t<br /><br />v_2 = v_20 + a_2t<br />= 15.50 + 0t<br />= 15.50 cm/s<br /><br />v_1 = v_2<br />23.50 + 2.40t = 15.50<br />2.40t = 15.50 - 23.50<br />2.40t = -8.00<br />t = -8.00 / 2.40<br />= -3.3333333333333335 s<br /><br />t &lt; 0, outside the stated motion.</div>
+
+      <h3>(b) Speeds at that time</h3>
+      <div class="eq">No equal-speed time after t = 0 from (a), so there is no speed at that time.</div>
+
+      <h3>(c) Times when cars pass each other</h3>
+      <div class="eq">x_1 = x_10 + v_10t + (1 / 2)a_1t^2<br />= 15.0 + 23.50t + (1 / 2)(2.40)t^2<br />= 15.0 + 23.50t + 1.20t^2<br /><br />x_2 = x_20 + v_20t + (1 / 2)a_2t^2<br />= 10.0 + 15.50t + (1 / 2)(0)t^2<br />= 10.0 + 15.50t<br /><br />x_1 = x_2<br />15.0 + 23.50t + 1.20t^2 = 10.0 + 15.50t<br />5.00 + 8.00t + 1.20t^2 = 0<br /><br />For t &ge; 0, 5.00 + 8.00t + 1.20t^2 &gt; 0, so no passing time.</div>
+
+      <h3>(d) Locations at those times</h3>
+      <div class="eq">No passing time after t = 0 from (c), so there is no location where they pass.</div>
+
+      <h3>(e) Difference between (a) and (c)</h3>
+      <div class="eq">(a) v_1 = v_2 means equal slopes on a position-time graph.<br />(c) x_1 = x_2 means equal positions, where curves cross.<br />Neither occurs after t = 0.</div>
+
+      <h2>Ans</h2>
+      <div class="eq">(a) never after t = 0<br />(b) no speed at that time<br />(c) never after t = 0<br />(d) no location where they pass<br />(e) same speed means equal slopes, passing means equal positions</div>
+
+      <p class="foot">Giancoli chapter 2 constant-acceleration equations &middot; ask followups if the sign or crossing graph feels wrong.</p>
+    </div>
+
+    <script src="../assets/plot.js"></script>
+    <script>
+      (function () {
+        var svg = document.getElementById("fig1");
+        var slider = document.getElementById("time");
+        var out = document.getElementById("readout");
+        var x1 = function (t) { return 15 + 23.5 * t + 1.2 * t * t; };
+        var x2 = function (t) { return 10 + 15.5 * t; };
+        var v1 = function (t) { return 23.5 + 2.4 * t; };
+        var v2 = function () { return 15.5; };
+        var O = { xMin: 0, xMax: 260, tMin: 0, tMax: 7.5, xStep: 40, tStep: 1 };
+        var m = Plot.mapper(svg, { ox: 410, oy: 55, sy: 1.3, st: 80 });
+        Plot.frame(svg, m, O);
+        Array.prototype.forEach.call(svg.querySelectorAll("text"), function (n) { if (n.textContent === "x (m)") n.textContent = "x (cm)"; });
+        Plot.curve(svg, m, x1, { tMin: 0, tMax: 7.5, color: "#c0392b", width: 3 });
+        Plot.curve(svg, m, x2, { tMin: 0, tMax: 7.5, color: "#1f5fa8", width: 3 });
+        Plot.label(svg, m, 0.5, 230, "No equal speeds or crossings for t >= 0", { color: "#6b6b6b", size: 12 });
+        Plot.label(svg, m, 5.5, x1(5.5), "car 1", { color: "#c0392b", dx: 8, dy: -8 });
+        Plot.label(svg, m, 5.5, x2(5.5), "car 2", { color: "#1f5fa8", dx: 8, dy: 16 });
+        var p1 = Plot.el("circle", { r: 6, fill: "#c0392b" });
+        var p2 = Plot.el("circle", { r: 6, fill: "#1f5fa8" });
+        svg.appendChild(p1); svg.appendChild(p2);
+        function setDot(dot, t, x) { dot.setAttribute("cx", m.Y(t)); dot.setAttribute("cy", m.X(x)); }
+        function update() {
+          var t = Number(slider.value);
+          setDot(p1, t, x1(t)); setDot(p2, t, x2(t));
+          out.innerHTML = "t = " + t.toFixed(2) + " s<br />" +
+            "x_1 = " + x1(t).toFixed(2) + " cm, v_1 = " + v1(t).toFixed(2) + " cm/s<br />" +
+            "x_2 = " + x2(t).toFixed(2) + " cm, v_2 = " + v2(t).toFixed(2) + " cm/s";
+        }
+        slider.addEventListener("input", update);
+        update();
+      })();
+    </script>
+  </body>
+</html>

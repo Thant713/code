@@ -1,15 +1,16 @@
 # Workspace routing
 
-This is a collection of exercises, teaching material, and machine configuration, not one application. There is no root-wide build or test command; verify changes in the relevant exercise or module.
+This is a collection of independent study workspaces and machine configuration, not one application. There is no root-wide build or test command. Follow the selected folder's `AGENTS.md` and `README.md` and verify work there.
 
-- `cppExercises/`: Teach, don't hand over finished code unless explicitly asked. Check the student's code, explain errors, and let them fix it through instructor-style dialogue.
-- `Zconfigs/`: Execute approved resume/config edits directly, one at a time with OLD/NEW blocks. For Windows Zed setup, read `Zconfigs/README.md` and `Zconfigs/zedJson/README.md`; inspect existing Windows settings before merging and keep credentials out of the repo.
-- `DownloadsWorkspace/`: Portable copy of a Linux teaching workspace, not a live sync. Before working there read its `AGENTS.md` and `README.md`; for physics also read `physics215/AGENTS.md` beneath it. Use paths relative to that workspace on Windows. Lessons and `/teach` follow those instructions, not the root response mode.
-- `bootdev/`, `dataSci/`, `docs/`: Treat course material as input to the specific request, not a standalone deliverable. `bootdev/` contains independent exercises and nested Go modules; don't assume a root Go module.
+- `study/IT/`: active Google IT Support study. Its course folders keep separate progress.
+- `study/college/`: college courses, including historical C++ exercises. Physics and calculus have their own progress. College teaching rules are distinct from IT.
+- `study/bootdev/`: stored exercises, not an active resume point.
+- `configs&resume/`: machine setup and resume. Read its own instructions before edits.
 
 # Working agreements
 
-- For consequential design/planning decisions that cannot safely be guessed, grill with Q1..Qn and a recommended answer; use judgment for trivial execution. Ask if the applicable folder mode is unclear.
-- Record meaningful decisions in `NOTES.md`, not routine progress.
-- Issues/specs for this repo use GitHub Issues via `gh`, not local `.scratch/` tickets; see `docs/agents/issue-tracker.md`. Triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
-- If present, read root `CONTEXT.md` and relevant `docs/adr/` before domain changes; see `docs/agents/domain.md`. Do not create placeholder domain docs.
+- Be extremely concise, even at the expense of conversational grammar. Remove conversational text. Never use em dashes or semicolons.
+- When editing the user's writing, prioritize grammatical accuracy, clarity, and natural flow. Preserve meaning, voice, and intentions. Make only necessary corrections, proofread, and explain corrections concisely. Never use em dashes or semicolons. Response brevity does not apply to edited writing.
+- For consequential design or planning decisions that cannot safely be guessed, grill with Q1..Qn and a recommended answer. Ask if the applicable folder mode is unclear.
+- Record meaningful decisions in the relevant folder's `NOTES.md`, not routine progress. Keep course study progress in that course's `PROGRESS.md`.
+- For domain changes, read the selected folder's `CONTEXT.md` and relevant ADRs if present. See `docs/agents/domain.md`. Do not create placeholder domain docs.

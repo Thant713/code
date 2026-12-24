@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Integral of 1/sqrt(9 - x²)</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+    <link rel="stylesheet" href="../../assets/one-dark-pro.css" />
+    <script>
+      window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+      .math-steps { background: #21252b; border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 1rem 0; overflow-x: auto; }
+      .math-steps p { margin: 1rem 0; }
+      .substitution { border: 2px solid #98c379; background: #21252b; padding: .7rem 1rem; }
+      .substitution h3 { color: #98c379; margin: 0 0 .4rem; font-size: 1rem; }
+      .substitution p { margin: .8rem 0; }
+    </style>
+  </head>
+  <body class="theme-dark">
+    <div class="wrap wide">
+      <h1>Integral of 1/sqrt(9 - x²)</h1>
+      <p class="sub">MAT 302 · Exam 2 · question 3 · pass 2</p>
+      <p>\[\int\frac{dx}{\sqrt{9-x^2}}\]</p>
+
+      <h2>Schaum's passage</h2>
+      <p>“The domain of this function is [-1, 1] ... The range of sin<sup>-1</sup> x is [-π/2, π/2].” Schaum's <em>Outline of Calculus</em>, 7th ed., p. 163.</p>
+      <p>“Hence, cos y = √(1 - x²). Thus, y′ = 1/√(1 - x²).” The book states formula (18.1): \(D_x(\sin^{-1}x)=1/\sqrt{1-x^2}\). Schaum's, p. 164.</p>
+      <figure style="margin:1rem 0">
+        <img src="../assets/schaum-fig-18-1.png" alt="Schaum's Fig. 18-1, the graph of y = inverse sine x from x = -1 to x = 1" style="display:block;max-width:min(100%,360px);height:auto;background:#fff" />
+        <figcaption>Schaum's, Fig. 18-1, p. 163.</figcaption>
+      </figure>
+
+      <h2>FORMULAS USED</h2>
+      <div class="math-steps">
+        <p>\[D_u(\sin^{-1}u)=\frac{1}{\sqrt{1-u^2}}\quad\text{(Schaum's, formula 18.1, p. 164)}\]</p>
+        <p>\[\int\frac{du}{\sqrt{1-u^2}}=\sin^{-1}u+C\]</p>
+        <p>\[\sqrt{ab}=\sqrt a\sqrt b\qquad(a,b\geq0)\]</p>
+      </div>
+
+      <h2>Steps</h2>
+      <div class="math-steps">
+        <p>\[\int\frac{dx}{\sqrt{9-x^2}}\]</p>
+      </div>
+      <div class="substitution">
+        <h3>U-SUBSTITUTION STARTS HERE</h3>
+        <p>\[u=\frac{x}{3}\]</p>
+        <p>\[\frac{du}{dx}=\frac13\]</p>
+        <p>\[du=\frac13\,dx\]</p>
+        <p>\[dx=3\,du\]</p>
+        <p>\[x=3u\]</p>
+        <p>\[\int\frac{dx}{\sqrt{9-x^2}}=\int\frac{3\,du}{\sqrt{9-(3u)^2}}\]</p>
+        <p>\[=\int\frac{3\,du}{\sqrt{9-9u^2}}\]</p>
+        <p>\[=\int\frac{3\,du}{\sqrt{9(1-u^2)}}\]</p>
+        <p>\[=\int\frac{3\,du}{\sqrt9\sqrt{1-u^2}}\]</p>
+        <p>\[=\int\frac{3\,du}{3\sqrt{1-u^2}}\]</p>
+        <p>\[=\int\frac{du}{\sqrt{1-u^2}}\]</p>
+      </div>
+      <div class="math-steps">
+        <p>\[=\sin^{-1}u+C\]</p>
+        <p>\[=\sin^{-1}\left(\frac{x}{3}\right)+C\]</p>
+      </div>
+
+      <h2>Ans</h2>
+      <p>\[\sin^{-1}\left(\frac{x}{3}\right)+C\]</p>
+      <p class="foot"><a href="https://eclass.aegean.gr/modules/document/file.php/TMOD210/%CE%95%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BD%CF%84%CE%B1%20%CE%92%CE%B9%CE%B2%CE%BB%CE%AF%CE%B1/Mendelson%20Elliott/2022_schaums_outlines_calculus.pdf">Schaum's, chapter 18, pp. 163-164</a></p>
+    </div>
+  </body>
+</html>

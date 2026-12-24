@@ -1,8 +1,5 @@
-# Domain docs
+# Scoped domain documents
 
-Before exploring, read root `CONTEXT.md` and relevant ADRs under
-`docs/adr/` when they exist. This is a single-context repo.
+This repository holds separate workspaces, not one shared domain. Before changing a folder's terminology or decisions, read its `CONTEXT.md` and relevant `docs/adr/` entries, if present. For example, college homework terms and the two-block decision live under `study/college/`. A folder moved on its own keeps its own documents.
 
-If either is absent, proceed without requesting a placeholder file.
-Use terms defined in `CONTEXT.md` consistently. If a proposed change
-conflicts with an ADR, point out the conflict rather than overriding it.
+If a workspace has no domain documents, proceed without creating placeholders. Use its existing vocabulary and surface any conflict with an existing decision before changing it.

@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Name the three sides</title>
+    <link rel="stylesheet" href="../../assets/style.css" />
+  </head>
+  <body>
+    <div class="wrap wide">
+      <h1>Name the three sides</h1>
+      <p class="sub">
+        PHYS 215 &middot; Giancoli 3-4 to 3-5, vector components &middot; lesson
+        2
+      </p>
+
+      <p>
+        Six things came out tangled in the last exchange. This lesson untangles
+        them on one draggable figure, and the figure works at <b>every</b> angle
+        including 210&deg;.
+      </p>
+
+      <div class="flag">
+        <p>
+          <strong>The one thing to fix first.</strong> <code>A</code> and
+          <code>A_vec</code> are two different objects, and you have been
+          reading one symbol as both. A scalar cannot be "at 210 degrees". Only
+          a vector has a direction.
+        </p>
+
+        <pre><code>A       = 10.00          the magnitude. a plain number. NO degrees.
+A_vec   = the arrow       the direction. THIS one is at 210°.</code></pre>
+      </div>
+
+      <h2>1. The triangle, and the names of its sides</h2>
+
+      <p>
+        Drag anywhere on the figure. The triangle is built from three points:
+      </p>
+
+      <pre><code>P1 = (0, 0)              the origin, θ is marked here
+P2 = (A_x, 0)              straight down from A's tip, onto the x-axis
+P3 = (A_x, A_y)            the tip of A_vec
+
+P1 --P2   along the x-axis        P2 --P3   vertical
+P1 --P3   is A_vec, the long one</code></pre>
+
+      <figure>
+        <svg
+          id="fig"
+          viewBox="0 0 700 460"
+          role="img"
+          aria-label="Right triangle with the adjacent, opposite and hypotenuse sides labelled"
+        ></svg>
+        <figcaption>
+          The 90&deg; corner is at <code>P2</code>. The side across from that
+          corner is <code>A_vec</code>, so <code>A_vec</code> is the hypotenuse.
+        </figcaption>
+      </figure>
+
+      <div class="controls">
+        <label
+          >A
+          <input
+            type="range"
+            id="mag"
+            min="2"
+            max="13"
+            step="0.01"
+            value="10"
+          />
+          <span id="magv" class="f"></span>
+        </label>
+        <label
+          >&theta;
+          <input
+            type="range"
+            id="ang"
+            min="0"
+            max="359.9"
+            step="0.1"
+            value="210"
+          />
+          <span id="angv" class="f"></span>
+        </label>
+      </div>
+
+      <p>
+        <b>Presets, click through all of them.</b> The triangle never breaks,
+        whichever quadrant you are in:
+      </p>
+
+      <div class="controls">
+        <button data-preset="30">30&deg;</button>
+        <button data-preset="120">120&deg;</button>
+        <button data-preset="210">210&deg; &larr; your problem</button>
+        <button data-preset="300">300&deg;</button>
+        <button data-preset="225">225&deg; (A_x = A_y)</button>
+      </div>
+
+      <h3>Adjacent and opposite, in relation to what?</h3>
+
+      <p>
+        In relation to <b>the one marked angle, the one at <code>P1</code></b
+        >. Nothing else. A side is called adjacent if it touches that angle,
+        opposite if it does not. That is the entire definition. Click a name to
+        light up that side:
+      </p>
+
+      <div class="controls">
+        <button id="h-adj">adjacent</button>
+        <button id="h-opp">opposite</button>
+        <button id="h-hyp">hypotenuse</button>
+        <button id="h-all" aria-pressed="true">all three</button>
+      </div>
+
+      <div class="readout" id="out-sides"></div>
+
+      <p>
+        So: the x-leg lies along the x-axis, which is the line
+        <code>&theta;</code> was measured from, so the x-leg touches
+        <code>&theta;</code>, so the x-leg is <b>adjacent</b>. That is the only
+        reason <code>cos</code> pairs with x.
+      </p>
+
+      <h2>2. &phi; is not &theta;, and that is the 210&deg; trick</h2>
+
+      <p>
+        Here is what broke. The triangle's corner is <code>&phi;</code>, the
+        angle the side actually sits at. It is not always <code>&theta;</code>.
+        The figure draws both, gold for <code>&phi;</code>, grey for
+        <code>&theta;</code>:
+      </p>
+
+      <div class="readout" id="out-phi"></div>
+
+      <p>
+        Two routes to the same numbers. Route 1 uses <code>&phi;</code> and puts
+        the signs on by hand from the quadrant. Route 2 feeds
+        <code>&theta;</code> straight in and lets <code>cos</code> and
+        <code>sin</code> carry their own signs. Use route 2 on the exam.
+      </p>
+
+      <h2>3. So what are A_x and A_y <i>for</i>?</h2>
+
+      <p>
+        They are the two numbers you add back together to get the vector. That
+        is all they do. Walk it:
+      </p>
+
+      <div class="controls">
+        <button id="walk">walk the rebuild</button>
+        <button id="walkr">reset</button>
+      </div>
+
+      <figure>
+        <svg
+          id="fig2"
+          viewBox="0 0 700 300"
+          role="img"
+          aria-label="Rebuilding the vector from its two components"
+        ></svg>
+        <figcaption id="cap2">
+          Press walk. The red leg goes along x, the green leg goes along y, and
+          they land exactly on the tip of <code>A_vec</code>.
+        </figcaption>
+      </figure>
+
+      <div class="readout" id="out-rebuild"></div>
+
+      <h2>4. Are A_x and A_y the same thing?</h2>
+
+      <p>
+        Yes and no, and your instinct was half right, which is why it is worth
+        pinning down.
+      </p>
+
+      <table
+        style="
+          width: 100%;
+          font-size: 0.85rem;
+          border-collapse: collapse;
+          margin: 0.9rem 0;
+        "
+      >
+        <tr style="border-bottom: 1px solid var(--rule)">
+          <td style="padding: 0.3rem 0"><b>same</b></td>
+          <td><b>different</b></td>
+        </tr>
+        <tr>
+          <td style="padding: 0.35rem 0; vertical-align: top">
+            both are scalars, both come from A, both are part of one vector
+          </td>
+          <td style="vertical-align: top">
+            A_x measures along x, A_y measures along y, so they hold different
+            numbers
+          </td>
+        </tr>
+      </table>
+
+      <p>
+        They would only be equal if <code>A</code> pointed at 45&deg; or
+        225&deg;. Click the 225&deg; preset above and watch them meet.
+        Everywhere else they differ, and that difference is the information the
+        vector actually carries.
+      </p>
+
+      <h2>5. Check it</h2>
+
+      <h2>Read next</h2>
+
+      <p>
+        Primary source:
+        <a
+          href="https://openstax.org/books/university-physics-volume-1/pages/2-2-coordinate-systems-and-components-of-a-vector"
+          >OpenStax University Physics Vol 1, &sect;2.2</a
+        >, whose second learning objective is the scalar-versus-vector
+        distinction. Your own Giancoli 3-4 and 3-5 carry the diagrams the exam
+        notation follows, so read those figures rather than any substitute.
+      </p>
+
+      <div class="foot">
+        <p>
+          Anything unclear, ask before moving on, and name the part: "adjacent",
+          "&phi; versus &theta;", "the rebuild", or "why they differ".
+        </p>
+        <p>
+          Also:
+          <a href="0001-see-the-components.html">seeing the components</a>
+          &middot;
+          <a href="0003-slope-is-velocity.html">lesson 3</a> &middot;
+          <a href="../reference/components-cheatsheet.html">cheat sheet</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="../assets/svgkit.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var K = SVGKit;
+
+        var OX = 300,
+          OY = 215,
+          S = 17;
+        var svg = document.getElementById("fig");
+        var m = K.mapper(svg, OX, OY, S);
+
+        var grid = K.tag(svg, "g", {});
+        for (var k = -13; k <= 13; k++) {
+          K.tag(grid, "line", {
+            x1: m.X(k),
+            y1: m.Y(-13),
+            x2: m.X(k),
+            y2: m.Y(13),
+            stroke: "#f0ece4",
+          });
+          K.tag(grid, "line", {
+            x1: m.X(-13),
+            y1: m.Y(k),
+            x2: m.X(13),
+            y2: m.Y(k),
+            stroke: "#f0ece4",
+          });
+        }
+        K.axes(svg, svg, m, 11.5, { markerId: "l2-axis", negLabels: true });
+
+        /* the three sides */
+        var lnAdj = K.arrow(svg, svg, "l2-adj", "#c0392b", 3);
+        var lnOpp = K.arrow(svg, svg, "l2-opp", "#1e8449", 3);
+        var lnHyp = K.arrow(svg, svg, "l2-hyp", "#1f5fa8", 3.5);
+        var rightM = K.tag(svg, "path", {
+          fill: "none",
+          stroke: "#b9b2a7",
+          "stroke-width": 1.4,
+        });
+
+        /* side names, offset perpendicular to each side */
+        function mkLabel(color) {
+          return K.text(svg, "", {
+            "font-size": 14,
+            fill: color,
+            "font-family": "monospace",
+            "text-anchor": "middle",
+          });
+        }
+        var labAdj = mkLabel("#c0392b");
+        var labOpp = mkLabel("#1e8449");
+        var labHyp = mkLabel("#1f5fa8");
+
+        /* vertices */
+        var dP1 = K.dot(svg, svg, m, 0, 0, 4, "#1a1a1a");
+        var dP2 = K.dot(svg, svg, m, 0, 0, 4, "#1a1a1a");
+        var dP3 = K.dot(svg, svg, m, 0, 0, 4, "#1f5fa8");
+        var hit = K.dot(svg, svg, m, 0, 0, 20, "transparent", {
+          cursor: "grab",
+        });
+
+        /* two arcs: phi (gold) and theta (grey) */
+        var arcPhi = K.tag(svg, "path", {
+          fill: "none",
+          stroke: "#b8860b",
+          "stroke-width": 2,
+        });
+        var arcTh = K.tag(svg, "path", {
+          fill: "none",
+          stroke: "#9a958c",
+          "stroke-width": 1.6,
+        });
+        var labPhi = K.text(svg, "", {
+          "font-size": 13,
+          fill: "#b8860b",
+          "font-family": "monospace",
+          "text-anchor": "middle",
+        });
+        var labTh = K.text(svg, "", {
+          "font-size": 13,
+          fill: "#6b6b6b",
+          "font-family": "monospace",
+          "text-anchor": "middle",
+        });
+        var leadTh = K.tag(svg, "line", {
+          stroke: "#c9c2b6",
+          "stroke-width": 1.2,
+          "stroke-dasharray": "3 3",
+        });
+
+        var labP1 = K.text(svg, "P1", {
+          "font-size": 12.5,
+          fill: "#6b6b6b",
+          "font-family": "monospace",
+          "text-anchor": "end",
+        });
+        var labP2 = K.text(svg, "P2  90&deg;", {
+          "font-size": 12.5,
+          fill: "#6b6b6b",
+          "font-family": "monospace",
+        });
+        var labP3 = K.text(svg, "P3 = tip", {
+          "font-size": 12.5,
+          fill: "#1f5fa8",
+          "font-family": "monospace",
+        });
+
+        var magEl = document.getElementById("mag");
+        var angEl = document.getElementById("ang");
+
+        function interior(th) {
+          if (th <= 90) return th;
+          if (th <= 180) return 180 - th;
+          if (th <= 270) return th - 180;
+          return 360 - th;
+        }
+        function quadrant(th) {
+          if (th < 90 || th >= 360) return 1;
+          if (th < 180) return 2;
+          if (th < 270) return 3;
+          return 4;
+        }
+        function vec(ax, ay, d) {
+          var f = function (n) {
+            return n < 0
+              ? "-" + Math.abs(n).toFixed(d)
+              : "+" + n.toFixed(d);
+          };
+          return "(" + f(ax) + " i " + f(ay) + " j)";
+        }
+
+        var SIDE = null;
+
+        function draw() {
+          var A = parseFloat(magEl.value);
+          var th = parseFloat(angEl.value);
+          var rad = (th * Math.PI) / 180;
+          var ax = A * Math.cos(rad),
+            ay = A * Math.sin(rad);
+          var phi = interior(th);
+          var q = quadrant(th);
+
+          K.seg(lnAdj, m, 0, 0, ax, 0);
+          K.seg(lnOpp, m, ax, 0, ax, ay);
+          K.seg(lnHyp, m, 0, 0, ax, ay);
+
+          /* right angle at P2, opening toward the origin */
+          var sx = ax >= 0 ? -1 : 1;
+          rightM.setAttribute(
+            "d",
+            K.rightAngle(m, ax, 0, sx, ay >= 0 ? 1 : -1, 10),
+          );
+
+          /* side names, perpendicular to their own side */
+          var la = K.sideLabel(m, 0, 0, ax, 0, 22);
+          var lo = K.sideLabel(m, ax, 0, ax, ay, 24);
+          var lh = K.sideLabel(m, 0, 0, ax, ay, 30);
+          labAdj.setAttribute("x", la.x);
+          labAdj.setAttribute("y", la.y);
+          labAdj.textContent = "adjacent";
+          labOpp.setAttribute("x", lo.x);
+          labOpp.setAttribute("y", lo.y);
+          labOpp.textContent = "opposite";
+          labHyp.setAttribute("x", lh.x);
+          labHyp.setAttribute("y", lh.y);
+          labHyp.textContent = "hypotenuse";
+
+          /* highlight the chosen side */
+          var on = function (which) {
+            return SIDE === null || SIDE === which;
+          };
+          lnAdj.setAttribute("opacity", on("adj") ? 1 : 0.22);
+          lnOpp.setAttribute("opacity", on("opp") ? 1 : 0.22);
+          lnHyp.setAttribute("opacity", on("hyp") ? 1 : 0.22);
+          labAdj.setAttribute("opacity", on("adj") ? 1 : 0.3);
+          labOpp.setAttribute("opacity", on("opp") ? 1 : 0.3);
+          labHyp.setAttribute("opacity", on("hyp") ? 1 : 0.3);
+
+          /* vertices */
+          dP2.setAttribute("cx", m.X(ax));
+          dP2.setAttribute("cy", m.Y(0));
+          dP3.setAttribute("cx", m.X(ax));
+          dP3.setAttribute("cy", m.Y(ay));
+          hit.setAttribute("cx", m.X(ax));
+          hit.setAttribute("cy", m.Y(ay));
+          labP1.setAttribute("x", m.X(0) - 9);
+          labP1.setAttribute("y", m.Y(0) - 9);
+          labP2.setAttribute("x", m.X(ax) + sx * 12);
+          labP2.setAttribute("y", m.Y(0) + 17);
+          labP3.setAttribute("x", m.X(ax) + 12);
+          labP3.setAttribute("y", m.Y(ay) + 20);
+
+          /* phi: from the direction the x-leg actually points, round to P3 */
+          var dir2 = ax >= 0 ? 0 : 180;
+          arcPhi.setAttribute("d", K.arcPath(m, 40, dir2, th));
+          var midPhi = (dir2 + th) / 2;
+          labPhi.setAttribute(
+            "x",
+            m.PX(40 * Math.cos((midPhi * Math.PI) / 180)) + 0,
+          );
+          labPhi.setAttribute(
+            "y",
+            m.PY(40 * Math.sin((midPhi * Math.PI) / 180)) - 5,
+          );
+          labPhi.textContent = "&phi;";
+
+          /* theta: always from the nearest x axis, which is the convention */
+          var base = th > 180 ? 180 : 0;
+          arcTh.setAttribute("d", K.arcPath(m, 74, base, th));
+          var midTh = (base + th) / 2;
+          labTh.setAttribute("x", m.PX(74 * Math.cos((midTh * Math.PI) / 180)));
+          labTh.setAttribute(
+            "y",
+            m.PY(74 * Math.sin((midTh * Math.PI) / 180)) - 5,
+          );
+          labTh.textContent = "&theta;";
+          leadTh.setAttribute("x1", m.X(0));
+          leadTh.setAttribute("y1", m.Y(0));
+          leadTh.setAttribute("x2", m.X(base === 0 ? 3.6 : -3.6));
+          leadTh.setAttribute("y2", m.Y(0));
+          leadTh.setAttribute("opacity", base === 0 ? 0 : 1);
+
+          /* collapse warning when the x-leg vanishes */
+          var flat = Math.abs(ax) < 0.12;
+          if (flat) {
+            labOpp.textContent = "opposite (flat)";
+            labAdj.textContent = "adjacent = 0";
+          }
+
+          document.getElementById("magv").textContent = A.toFixed(2);
+          document.getElementById("angv").textContent =
+            th.toFixed(1) + "\u00B0";
+
+          /* ---- side panel ---- */
+          var lines = [
+            "<span class='k'>right angle at</span> <b>P2</b>, so the side across from it, A_vec, is the <b>hypotenuse</b><br>" +
+              "<span class='vx'>adjacent</span>  touches &theta;  = the x-leg, length |A_x| = " +
+              Math.abs(ax).toFixed(3) +
+              "<br>" +
+              "<span class='vy'>opposite</span>  does not touch &theta;  = the y-leg, length |A_y| = " +
+              Math.abs(ay).toFixed(3) +
+              "<br>" +
+              "<span class='vv'>hypotenuse</span>  is A_vec, length A = " +
+              A.toFixed(2),
+          ];
+          if (SIDE === "adj") {
+            lines.push(
+              "<hr>cos &phi; = adjacent / hypotenuse = |A_x| / A<br>" +
+                "|A_x| = A cos " +
+                phi.toFixed(1) +
+                "&deg; = " +
+                A.toFixed(2) +
+                " x " +
+                Math.abs(Math.cos((phi * Math.PI) / 180)).toFixed(4) +
+                " = " +
+                Math.abs(ax).toFixed(3) +
+                "<br><span class='k'>the x-leg is adjacent because it lies along the axis &theta; was measured from</span>",
+            );
+          } else if (SIDE === "opp") {
+            lines.push(
+              "<hr>sin &phi; = opposite / hypotenuse = |A_y| / A<br>" +
+                "|A_y| = A sin " +
+                phi.toFixed(1) +
+                "&deg; = " +
+                A.toFixed(2) +
+                " x " +
+                Math.abs(Math.sin((phi * Math.PI) / 180)).toFixed(4) +
+                " = " +
+                Math.abs(ay).toFixed(3) +
+                "<br><span class='k'>the y-leg is opposite because it never touches &theta;</span>",
+            );
+          } else if (SIDE === "hyp") {
+            lines.push(
+              "<hr>hypotenuse is the longest side, and it is the only one that points<br>" +
+                "where A_vec points. A = " +
+                A.toFixed(2) +
+                "<br><span class='k'>cos and sin both divide by it, which is why they multiply A</span>",
+            );
+          }
+          document.getElementById("out-sides").innerHTML = lines
+            .join(" | ")
+            .replace(/ \| /g, "<br>");
+
+          /* ---- phi panel ---- */
+          document.getElementById("out-phi").innerHTML =
+            "&theta; = <b>" +
+            th.toFixed(1) +
+            "&deg;</b> &nbsp; (the standard direction angle, quadrant " +
+            q +
+            ")<br>" +
+            "&phi; = <b>" +
+            phi.toFixed(1) +
+            "&deg;</b> &nbsp; (the triangle's own corner)<br>" +
+            "<hr>route 1, use &phi; then sign it by hand:<br>" +
+            "  |A_x| = A cos " +
+            phi.toFixed(1) +
+            "&deg; = " +
+            Math.abs(ax).toFixed(3) +
+            " &nbsp; |A_y| = A sin " +
+            phi.toFixed(1) +
+            "&deg; = " +
+            Math.abs(ay).toFixed(3) +
+            "<br>" +
+            "  quadrant " +
+            q +
+            " &rarr; A_x " +
+            (ax < 0 ? "negative" : "positive") +
+            ", A_y " +
+            (ay < 0 ? "negative" : "positive") +
+            "<br>" +
+            "  A_x " +
+            (ax < 0 ? "= -" : "= +") +
+            Math.abs(ax).toFixed(3) +
+            " &nbsp; A_y " +
+            (ay < 0 ? "= -" : "= +") +
+            Math.abs(ay).toFixed(3) +
+            " <span class='k'>(both negative in q3 and q4)</span><br>" +
+            "<hr>route 2, feed &theta; straight in, signs come free:<br>" +
+            "  A_x = A cos " +
+            th.toFixed(1) +
+            "&deg; = " +
+            A.toFixed(2) +
+            " x " +
+            Math.cos(rad).toFixed(4) +
+            " = <b>" +
+            ax.toFixed(3) +
+            "</b><br>" +
+            "  A_y = A sin " +
+            th.toFixed(1) +
+            "&deg; = " +
+            A.toFixed(2) +
+            " x " +
+            Math.sin(rad).toFixed(4) +
+            " = <b>" +
+            ay.toFixed(3) +
+            "</b><br>" +
+            "  <span class='k'>same numbers, and you never flip a sign by hand. Use this one.</span>";
+
+          return { A: A, th: th, ax: ax, ay: ay, phi: phi, q: q };
+        }
+
+        var state = draw();
+
+        /* side highlight buttons */
+        function setSide(which) {
+          SIDE = which;
+          ["adj", "opp", "hyp"].forEach(function (k) {
+            document
+              .getElementById("h-" + k)
+              .setAttribute("aria-pressed", which === k ? "true" : "false");
+          });
+          document
+            .getElementById("h-all")
+            .setAttribute("aria-pressed", which === null ? "true" : "false");
+          draw();
+        }
+        document.getElementById("h-adj").addEventListener("click", function () {
+          setSide("adj");
+        });
+        document.getElementById("h-opp").addEventListener("click", function () {
+          setSide("opp");
+        });
+        document.getElementById("h-hyp").addEventListener("click", function () {
+          setSide("hyp");
+        });
+        document.getElementById("h-all").addEventListener("click", function () {
+          setSide(null);
+        });
+
+        document.querySelectorAll("[data-preset]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            angEl.value = b.getAttribute("data-preset");
+            draw();
+          });
+        });
+
+        magEl.addEventListener("input", function () {
+          state = draw();
+          rebuild();
+        });
+        angEl.addEventListener("input", function () {
+          state = draw();
+          rebuild();
+        });
+
+        /* drag */
+        var dragging = false;
+        function toMath(e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return [
+            m.unX(((e.clientX - r.left) / r.width) * vb.width),
+            m.unY(((e.clientY - r.top) / r.height) * vb.height),
+          ];
+        }
+        function move(e) {
+          if (!dragging) return;
+          var p = toMath(e);
+          var r = Math.hypot(p[0], p[1]);
+          if (r < 0.2) return;
+          var a = (Math.atan2(p[1], p[0]) * 180) / Math.PI;
+          if (a < 0) a += 360;
+          magEl.value = Math.max(2, Math.min(13, r));
+          angEl.value = a;
+          state = draw();
+          rebuild();
+          e.preventDefault();
+        }
+        svg.addEventListener("pointerdown", function (e) {
+          dragging = true;
+          try {
+            svg.setPointerCapture(e.pointerId);
+          } catch (err) {}
+          move(e);
+        });
+        svg.addEventListener("pointermove", move);
+        svg.addEventListener("pointerup", function () {
+          dragging = false;
+        });
+
+        /* ---------- rebuild figure ---------- */
+        var OX2 = 210,
+          OY2 = 200,
+          S2 = 17;
+        var svg2 = document.getElementById("fig2");
+        var m2 = K.mapper(svg2, OX2, OY2, S2);
+        K.axes(svg2, svg2, m2, 11.5, { markerId: "l2b-axis", negLabels: true });
+
+        var walkX = K.arrow(svg2, svg2, "l2b-x", "#c0392b", 3.5);
+        var walkY = K.arrow(svg2, svg2, "l2b-y", "#1e8449", 3.5);
+        var walkV = K.arrow(svg2, svg2, "l2b-v", "#1f5fa8", 3.5);
+        var wLabX = K.text(svg2, "A_x i", {
+          "font-size": 14,
+          fill: "#c0392b",
+          "font-family": "monospace",
+        });
+        var wLabY = K.text(svg2, "A_y j", {
+          "font-size": 14,
+          fill: "#1e8449",
+          "font-family": "monospace",
+        });
+        var wLabV = K.text(svg2, "A_vec", {
+          "font-size": 14,
+          fill: "#1f5fa8",
+          "font-family": "monospace",
+        });
+
+        var step = 0;
+
+        function rebuild() {
+          var A = parseFloat(magEl.value);
+          var th = parseFloat(angEl.value);
+          var rad = (th * Math.PI) / 180;
+          var ax = A * Math.cos(rad),
+            ay = A * Math.sin(rad);
+
+          var vis = function (n) {
+            return n <= step ? 1 : 0;
+          };
+          walkX.setAttribute("opacity", vis(1));
+          walkY.setAttribute("opacity", vis(2));
+          walkV.setAttribute("opacity", vis(3));
+          wLabX.setAttribute("opacity", vis(1));
+          wLabY.setAttribute("opacity", vis(2));
+          wLabV.setAttribute("opacity", vis(3));
+
+          K.seg(walkX, m2, 0, 0, ax, 0);
+          K.seg(walkY, m2, ax, 0, ax, ay);
+          K.seg(walkV, m2, 0, 0, ax, ay);
+
+          wLabX.setAttribute("x", (m2.X(0) + m2.X(ax)) / 2);
+          wLabX.setAttribute("y", m2.Y(0) + 20);
+          wLabX.setAttribute("text-anchor", "middle");
+          wLabY.setAttribute("x", m2.X(ax) + (ax >= 0 ? 10 : -10));
+          wLabY.setAttribute("y", (m2.Y(0) + m2.Y(ay)) / 2);
+          wLabY.setAttribute("text-anchor", ax >= 0 ? "start" : "end");
+          wLabV.setAttribute("x", m2.X(ax) + (ax >= 0 ? 12 : -12));
+          wLabV.setAttribute("y", m2.Y(ay) - 10);
+          wLabV.setAttribute("text-anchor", ax >= 0 ? "start" : "end");
+
+          var caps = [
+            "Press walk. Nothing shown yet.",
+            "Step 1. A_x i walks along the x-axis only, " +
+              Math.abs(ax).toFixed(3) +
+              " units. It knows nothing about y.",
+            "Step 2. A_y j walks from the end of that, " +
+              Math.abs(ay).toFixed(3) +
+              " units along y. Now you are at the tip of A_vec.",
+            "Step 3. A_vec is just those two numbers drawn as one arrow. " +
+              "A_x i + A_y j = " +
+              vec(ax, ay, 3) +
+              ". Same arrow, shorter route.",
+          ];
+          document.getElementById("cap2").innerHTML = caps[step];
+
+          document.getElementById("out-rebuild").innerHTML =
+            "A_x = <b>" +
+            ax.toFixed(3) +
+            "</b> &nbsp; A_y = <b>" +
+            ay.toFixed(3) +
+            "</b><br>" +
+            "A_vec = A_x i + A_y j = <b>" +
+            vec(ax, ay, 3) +
+            "</b> units<br>" +
+            "check: |A_vec| = sqrt(A_x&sup2; + A_y&sup2;) = " +
+            Math.hypot(ax, ay).toFixed(3) +
+            " = A <span class='k'>(nothing was lost or gained)</span>";
+        }
+
+        document.getElementById("walk").addEventListener("click", function () {
+          step = (step + 1) % 4;
+          rebuild();
+        });
+        document.getElementById("walkr").addEventListener("click", function () {
+          step = 0;
+          rebuild();
+        });
+        rebuild();
+
+      })();
+    </script>
+  </body>
+</html>

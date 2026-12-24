@@ -55,14 +55,15 @@ docs/agents/
 !/AGENTS.md
 !/NOTES.md
 !/docs/agents/
-!/docs/agents/issue-tracker.md
 !/docs/agents/domain.md
 
-# Track the portable teaching workspace, including globally ignored lesson files.
-!/DownloadsWorkspace/
-!/DownloadsWorkspace/**/
-!/DownloadsWorkspace/**
-
-# Keep credentials out of the portable workspace.
-/DownloadsWorkspace/**/.env
-/DownloadsWorkspace/**/.env.*
+# Keep each movable study folder's instructions with its tracked contents.
+!/study/AGENTS.md
+!/study/IT/AGENTS.md
+!/study/college/AGENTS.md
+!/study/college/physics215/AGENTS.md
+!/study/college/mat302/AGENTS.md
+!/study/college/c++/AGENTS.md
+!/configs&resume/AGENTS.md
+!/study/college/docs/agents/
+!/study/college/docs/agents/*.md
